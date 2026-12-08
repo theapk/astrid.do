@@ -4,6 +4,8 @@
 
 # astrid — a requirements-file server
 
+**The sheet, live: [astrid.do](https://astrid.do)** — six pages, no JS, no tracking.
+
 Machines like this are **AS — an Astrid Server, not an OS**. One charter file
 declares the whole box; the machine reconciles to it forever; the brain holds
 zero root.
