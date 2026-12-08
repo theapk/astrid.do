@@ -1,0 +1,11 @@
+.git
+qc
+assets
+tools
+docs
+charter
+examples
+install
+*.png
+*.gif
+node_modules
