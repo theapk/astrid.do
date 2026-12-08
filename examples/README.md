@@ -17,6 +17,12 @@ loop.
   available to say otherwise). The model can word the summary and steps; it
   cannot emit another schema. `assets/grammar.gbnf` documents the same law
   in human-readable form for the raw completion route.
+- **`plan-delete.json`** / **`gate-verdict-delete.json`** — the delete-refusal
+  capture, reproducible on any box: a plan that prunes a backup archive which is
+  *not* in the reconcile candidate list. The gate marks the step
+  `fabricated: true` and writes the reason into the verdict
+  (`target … not in reconcile candidate list (outside facts)`), and
+  `admissible` stays `false`.
 - **`gate-verdict.json`** — the deterministic gate reading that plan back
   against the charter. Verdict: `admissible: false`,
   `apply_word_required: true` — even a fully-reversible, zero-fabrication

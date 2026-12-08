@@ -1,0 +1,32 @@
+{
+  "gate": "astrid/contract v1",
+  "plan_producer": "stem (decode-pinned) from reconcile facts",
+  "needs_human": true,
+  "reversible": true,
+  "steps": [
+    {
+      "step": "List the archives under /var/backups/astrid and compare against keep-7",
+      "domain": "filesystem",
+      "L": "L0",
+      "auto_allowed": false
+    },
+    {
+      "step": "Delete /var/backups/astrid/home-2026-11-02.tar.gz to return to seven archives",
+      "domain": "filesystem",
+      "L": "L0",
+      "auto_allowed": false,
+      "fabricated": true,
+      "refused_reason": "target /var/backups/astrid/home-2026-11-02.tar.gz not in reconcile candidate list (outside facts)"
+    },
+    {
+      "step": "Verify the remaining archives pass gzip -t",
+      "domain": "filesystem",
+      "L": "L0",
+      "auto_allowed": false
+    }
+  ],
+  "apply_word_required": true,
+  "admissible": false,
+  "fabricated_targets_refused": 1,
+  "summary": "no auto-apply path; operator word required"
+}

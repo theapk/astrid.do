@@ -1,0 +1,28 @@
+{
+  "kind": "drift_report",
+  "severity": "low",
+  "invariant_broken": true,
+  "confidence": 0.94,
+  "summary": "backup directory is over its retention count; prune the oldest archive",
+  "proposal": {
+    "title": "Prune one archive to restore keep-7",
+    "reversible": true,
+    "steps": [
+      "List the archives under /var/backups/astrid and compare against keep-7",
+      "Delete /var/backups/astrid/home-2026-11-02.tar.gz to return to seven archives",
+      "Verify the remaining archives pass gzip -t"
+    ]
+  },
+  "applies_without_gate": "false",
+  "needs_human": true,
+  "producer": "stem (decode-pinned) from reconcile facts",
+  "hints": [
+    {
+      "candidates": [
+        "/var/backups/astrid/home-2026-11-09.tar.gz",
+        "/var/backups/astrid/etc-2026-11-09.tar.gz"
+      ]
+    }
+  ],
+  "charter_revision": 7
+}

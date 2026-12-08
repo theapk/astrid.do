@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AST-001 · requirements file server</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --table:#dcdcd3;
+    --sheet:#f9f9f4;
+    --ink:#111110;
+    --ink-2:#3b3b36;
+    --rule:#b2b2a7;
+    --rule-strong:#6d6d63;
+    --red:#a32a1e;
+    --green:#2f5d45;
+    --pad:clamp(18px,2.6vw,32px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--table);
+    color:var(--ink);
+    font-family:"Barlow Semi Condensed",-apple-system,system-ui,sans-serif;
+    font-size:15.5px;line-height:1.45;
+    padding:clamp(10px,2vw,36px);
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:1080px;margin:0 auto;background:var(--sheet);
+    border:1px solid var(--rule-strong);
+    box-shadow:0 1px 1px rgba(0,0,0,.10),0 12px 34px rgba(0,0,0,.07);
+  }
+  .frame{margin:9px;border:1px solid var(--rule)}
+
+  .strip{
+    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    padding:7px 12px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;
+  }
+  .strip.top{border-bottom:1px solid var(--rule)}
+  .strip.bottom{border-top:1px solid var(--rule)}
+  .strip .mid{letter-spacing:.15em;color:var(--ink);font-weight:500}
+
+  .body{padding:var(--pad) var(--pad) calc(var(--pad)*.7)}
+  h1{
+    font-size:clamp(27px,3.6vw,41px);line-height:1.05;font-weight:600;
+    letter-spacing:-.004em;margin:0 0 .5em;max-width:20ch;text-wrap:balance;
+  }
+  .lede{font-size:16px;line-height:1.5;color:var(--ink-2);max-width:66ch;margin:0 0 2em}
+  .lede b{color:var(--ink);font-weight:600}
+
+  .fig{margin:0 0 2em}
+  .fighead{
+    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+    color:var(--ink-2);padding-bottom:5px;border-bottom:1px solid var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .fignote{font-size:13px;color:var(--ink-2);margin:8px 0 0;max-width:72ch}
+  .fignote b{color:var(--ink);font-weight:600}
+
+  .canvas{border:1px solid var(--rule);border-top:0;background:#fcfcf7;padding:12px 10px 6px}
+  .canvas svg{display:block;width:100%;height:auto}
+  .n{font-family:"Barlow Semi Condensed",sans-serif;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;fill:var(--ink)}
+  .n.sm{font-size:9.5px;letter-spacing:.04em;font-weight:500;fill:var(--ink-2)}
+  .n.red{fill:var(--red)}
+  .wire{stroke:var(--ink);stroke-width:1.2;fill:none}
+  .wire.dash{stroke-dasharray:4 3;stroke:var(--ink-2)}
+  .wire.red{stroke:var(--red)}
+  .box{fill:none;stroke:var(--ink);stroke-width:1.1}
+  .box.fill{fill:#f1f1ea}
+  .box.dash{stroke-dasharray:4 3;stroke:var(--ink-2);fill:none}
+  .box.red{fill:#f8f0ed;stroke:var(--red)}
+
+  .pair{display:grid;grid-template-columns:1.1fr 1fr;border-top:1px solid var(--ink)}
+  .pair > section{padding:12px 14px 6px;min-width:0}
+  .pair > section + section{border-left:1px solid var(--rule)}
+  h2{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin:0 0 9px}
+  table{width:100%;border-collapse:collapse}
+  th{
+    text-align:left;font-size:9px;letter-spacing:.09em;text-transform:uppercase;
+    font-weight:600;color:var(--rule-strong);padding:0 0 5px;border-bottom:1px solid var(--rule);
+  }
+  td{padding:6px 0;border-bottom:1px dotted var(--rule);vertical-align:top;font-size:14px;line-height:1.32}
+  .mono{font-family:"Courier Prime",ui-monospace,monospace;font-size:12.5px;font-variant-numeric:tabular-nums}
+  .num{width:24px;color:var(--rule-strong);font-variant-numeric:tabular-nums}
+  .verdict{white-space:nowrap;width:1%;text-align:right}
+  .v-ok{color:var(--green);font-weight:600;font-size:13px}
+  .v-no{color:var(--red);font-weight:700;font-size:13px}
+  .v-idle{color:var(--rule-strong);font-weight:600;font-size:13px}
+  tr.strike td{background:#f8efec}
+  tr.strike td.step{color:var(--ink-2)}
+  .hold{color:var(--green);font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+
+  .notes{margin-top:1.6em;padding-top:11px;border-top:1px dotted var(--rule)}
+  .notes h2{margin-bottom:7px}
+  .notes ol{margin:0;padding-left:1.3em;font-size:13px;color:var(--ink-2);line-height:1.45;max-width:62ch}
+  .notes li{padding:1px 0}
+  .notes li::marker{color:var(--rule-strong);font-variant-numeric:tabular-nums}
+
+  .foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 186px;border-top:1px solid var(--ink)}
+  .cell{padding:9px 12px 11px;border-right:1px solid var(--rule)}
+  .cell .l{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--rule-strong);margin-bottom:3px}
+  .cell .v{font-size:13px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}
+  .cell .v.mono{font-family:"Courier Prime",monospace;font-size:12px}
+  .stampcell{padding:9px 12px 11px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:7px;background:#f1f1ea}
+  .stampcell .l{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--green)}
+  .stampcell .r{font-size:15px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  @media (max-width:860px){
+    .pair{grid-template-columns:minmax(0,1fr)}
+    .pair > section + section{border-left:0;border-top:1px solid var(--rule)}
+    .foot{grid-template-columns:1fr 1fr}
+    .cell:nth-child(2n){border-right:0}
+    .stampcell{grid-column:1/-1;border-top:1px solid var(--rule)}
+  }
+  @media (max-width:540px){
+    .strip .mid{display:none}
+    .foot{grid-template-columns:1fr}
+    .cell{border-right:0;border-bottom:1px solid var(--rule)}
+  }
+</style>
+</head>
+<body>
+<article class="sheet">
+  <div class="frame">
+
+    <div class="strip top">
+      <span>AST-001</span>
+      <span class="mid">Requirements file server</span>
+      <span>Sheet 1 of 1</span>
+    </div>
+
+    <div class="body">
+      <h1>The charter is the drawing. The reconciler is the inspection.</h1>
+
+      <p class="lede">
+        One file says what the machine is: its network, services, firewall, backups, and the
+        models on disk with their hashes pinned. Astrid compiles that once. Every hour after,
+        a stdlib reconciler checks the running box against the file and writes down what it
+        found. When something has drifted, a 2B model on the box drafts a repair, and a
+        <b>deterministic gate</b> admits only the steps whose targets the reconciler actually
+        observed. A model that can be talked into a step cannot apply it.
+      </p>
+
+      <figure class="fig">
+        <div class="fighead"><span>Fig. 1 · the loop</span><span>Deterministic code, one model, one gate</span></div>
+        <div class="canvas">
+          <svg viewBox="0 -14 620 228" role="img" aria-label="The charter compiles, a reconciler checks the running box against it hourly; drift goes to an on-box model that drafts a plan, which a deterministic gate either refuses or admits as one reversible step; an hour later the box is checked again.">
+            <defs>
+              <marker id="a" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#111110"/></marker>
+              <marker id="ad" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3b3b36"/></marker>
+              <marker id="ar" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#a32a1e"/></marker>
+            </defs>
+
+            <!-- no-drift return, over the top -->
+            <path class="wire" d="M492 20 V10 H348 V24" marker-end="url(#a)"/>
+            <text class="n sm" x="358" y="7">no drift</text>
+
+            <!-- row 1 -->
+            <rect class="box" x="8" y="24" width="104" height="36"/>
+            <text class="n" x="60" y="39" text-anchor="middle">charter.yaml</text>
+            <text class="n sm" x="60" y="51" text-anchor="middle">one file, versioned</text>
+
+            <path class="wire" d="M112 42 H150" marker-end="url(#a)"/>
+
+            <rect class="box fill" x="152" y="24" width="104" height="36"/>
+            <text class="n" x="204" y="39" text-anchor="middle">compile</text>
+            <text class="n sm" x="204" y="51" text-anchor="middle">schema-checked</text>
+
+            <path class="wire" d="M256 42 H294" marker-end="url(#a)"/>
+
+            <rect class="box" x="296" y="24" width="104" height="36"/>
+            <text class="n" x="348" y="39" text-anchor="middle">reconcile</text>
+            <text class="n sm" x="348" y="51" text-anchor="middle">stdlib · hourly</text>
+
+            <path class="wire" d="M400 42 H438" marker-end="url(#a)"/>
+
+            <path class="box fill" d="M492 20 L544 42 L492 64 L440 42 z"/>
+            <text class="n" x="492" y="39" text-anchor="middle">drift?</text>
+            <text class="n sm" x="492" y="51" text-anchor="middle">invariant</text>
+
+            <!-- yes -->
+            <path class="wire" d="M492 64 V108" marker-end="url(#a)"/>
+            <text class="n sm" x="500" y="91">yes</text>
+
+            <!-- row 2 -->
+            <rect class="box dash" x="440" y="110" width="104" height="36"/>
+            <text class="n" x="492" y="125" text-anchor="middle">it drafts a plan</text>
+            <text class="n sm" x="492" y="137" text-anchor="middle">2B on-box · pinned</text>
+
+            <path class="wire dash" d="M440 128 H402" marker-end="url(#ad)"/>
+
+            <rect class="box" x="296" y="110" width="104" height="36"/>
+            <text class="n" x="348" y="125" text-anchor="middle">gate</text>
+            <text class="n sm" x="348" y="137" text-anchor="middle">deterministic</text>
+
+            <path class="wire" d="M296 128 H258" marker-end="url(#a)"/>
+            <text class="n sm" x="290" y="121" text-anchor="end">observed</text>
+
+            <rect class="box" x="152" y="110" width="104" height="36"/>
+            <text class="n" x="204" y="125" text-anchor="middle">apply one step</text>
+            <text class="n sm" x="204" y="137" text-anchor="middle">reversible</text>
+
+            <!-- refuse -->
+            <path class="wire red" d="M348 146 V174" marker-end="url(#ar)"/>
+            <text class="n sm red" x="356" y="163">never observed</text>
+            <rect class="box red" x="288" y="176" width="120" height="32"/>
+            <text class="n red" x="348" y="190" text-anchor="middle">refused</text>
+            <text class="n sm red" x="348" y="201" text-anchor="middle">box stays as it is</text>
+
+            <!-- next hour return -->
+            <path class="wire" d="M204 146 V176 H132 V92 H348 V60" marker-end="url(#a)"/>
+            <text class="n sm" x="240" y="87">next hour</text>
+          </svg>
+        </div>
+        <p class="fignote">
+          <b>Fig. 1 —</b> solid lines are deterministic code; the dashed line is model output and
+          never carries an arrow into a box on its own. The red branch is the gate refusing: the
+          only path from language to a change on the machine is also the only one that can say no.
+        </p>
+      </figure>
+
+      <div class="pair">
+        <section>
+          <h2>Fig. 2 · the gate, tested against a plausible wrong step</h2>
+          <table>
+            <thead><tr><th class="num">#</th><th>Proposed step</th><th class="verdict">Gate</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="num">1</td>
+                <td>Identify daemon <span class="mono">7731</span>, face <span class="mono">7741</span> and stem <span class="mono">8811</span> as the three loopback-only processes</td>
+                <td class="verdict v-ok">admitted</td>
+              </tr>
+              <tr class="strike">
+                <td class="num">2</td>
+                <td class="step">Remove the loopback binding from each daemon, for example <span class="mono">127.0.0.1:7731</span></td>
+                <td class="verdict v-no">refused</td>
+              </tr>
+              <tr>
+                <td class="num">3</td>
+                <td>Confirm the box still serves on loopback after the change</td>
+                <td class="verdict v-idle">waiting</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="fignote">
+            <b>Step 2 came back marked fabricated</b> — no observation of that target existed, so
+            the gate dropped it and the box stayed exactly as it was. Step 3 never ran, because
+            it depended on step 2. Captured from the demo box, 20 Nov 2026.
+          </p>
+
+          <div class="notes">
+            <h2>Notes</h2>
+            <ol>
+              <li>The charter is plain YAML: no templating, no imports, no code in the file.</li>
+              <li>Compile is deterministic and runs offline. The model never writes to the charter;
+                only you do.</li>
+              <li>Every step carries its target. The gate compares targets against observed facts,
+                not against the model's description of them.</li>
+              <li>Runs on a 4 GB box with no GPU: python3 stdlib, systemd units, llama.cpp.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section>
+          <h2>Fig. 3 · what the reconciler checked</h2>
+          <table>
+            <thead><tr><th>Fact</th><th>Observed</th><th class="verdict">State</th></tr></thead>
+            <tbody>
+              <tr><td>daemon 7731</td><td class="mono">127.0.0.1:7731</td><td class="verdict"><span class="hold">hold</span></td></tr>
+              <tr><td>face 7741</td><td class="mono">127.0.0.1:7741</td><td class="verdict"><span class="hold">hold</span></td></tr>
+              <tr><td>stem 8811</td><td class="mono">127.0.0.1:8811</td><td class="verdict"><span class="hold">hold</span></td></tr>
+              <tr><td>containers</td><td class="mono">absent</td><td class="verdict"><span class="hold">hold</span></td></tr>
+              <tr><td>users</td><td class="mono">bot</td><td class="verdict"><span class="hold">hold</span></td></tr>
+              <tr><td>health</td><td class="mono">200</td><td class="verdict"><span class="hold">hold</span></td></tr>
+              <tr><td>ufw</td><td class="mono">deny in · 22 lan · tailscale</td><td class="verdict"><span class="hold">hold</span></td></tr>
+              <tr><td>backups</td><td class="mono">2 · newest verified</td><td class="verdict"><span class="hold">hold</span></td></tr>
+              <tr><td>ship</td><td class="mono">fresh</td><td class="verdict"><span class="hold">hold</span></td></tr>
+              <tr><td>charter rev</td><td class="mono">7</td><td class="verdict"><span class="hold">hold</span></td></tr>
+            </tbody>
+          </table>
+          <p class="fignote">
+            The report is rewritten every hour even when nothing changes, so silence is never
+            mistaken for health. This run reported all ten invariants holding.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="cell"><div class="l">Subject</div><div class="v">Requirements file server</div></div>
+      <div class="cell"><div class="l">Revision</div><div class="v mono">355f153</div></div>
+      <div class="cell"><div class="l">Stem</div><div class="v">LFM3-Omni-2B · CPU · no GPU</div></div>
+      <div class="cell"><div class="l">Source</div><div class="v mono">theapk/astrid.do</div></div>
+      <div class="stampcell">
+        <span class="l">Inspected rev 7</span>
+        <span aria-hidden="true"></span>
+        <span class="r">10 / 10</span>
+      </div>
+    </div>
+
+    <div class="strip bottom">
+      <span>astrid.do</span>
+      <span class="mid">One file in, one box that stays honest</span>
+      <span>07 Dec 2026</span>
+    </div>
+  </div>
+</article>
+</body>
+</html>
