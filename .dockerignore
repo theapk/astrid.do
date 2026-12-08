@@ -6,6 +6,5 @@ docs
 charter
 examples
 install
-*.png
-*.gif
 node_modules
+*.gif
