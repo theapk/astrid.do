@@ -4,7 +4,8 @@
 
 # astrid — a requirements-file server
 
-**The sheet, live: [astrid.do](https://astrid.do)** — six pages, no JS, no tracking.
+**The sheet, live: [astrid.do](https://astrid.do)** — one page, six sheets, no JS,
+no tracking, no third-party requests (the fonts ship with it).
 
 Machines like this are **AS — an Astrid Server, not an OS**. One charter file
 declares the whole box; the machine reconciles to it forever; the brain holds
@@ -85,7 +86,7 @@ The model can word the plan; it cannot decide what is true.
 Full copy-paste quickstart (timers, env wiring, serve command) lives in
 [`install/README.md`](install/README.md); the models, their sizes and the
 sha-pinning procedure are in [`docs/models.md`](docs/models.md). Minimum
-hardware (2c/2 GB headless, 4 GB with the face — measured, no GPU) is in
+hardware (2c/4t, 2 GB headless, 4 GB with the face — measured, no GPU) is in
 [`docs/system-requirements.md`](docs/system-requirements.md).
 
 ## Repo map
@@ -94,7 +95,8 @@ hardware (2c/2 GB headless, 4 GB with the face — measured, no GPU) is in
 charter/   example.yaml (worked example) · schema.json · format.md · contract.md
 tools/     charter_compile · reconcile · plan · gate · ship · cadence
 examples/  real captured artifacts: drift.json · plan.json · gate-verdict.json
-install/   drop-in systemd units + cadence wrapper + quickstart
+           plan-delete.json · gate-verdict-delete.json (the two refusals)
+install/   drop-in systemd units + cadence/backup wrappers + quickstart
 assets/    grammar.gbnf (the decode-time pin) · banner · system diagram
            face capture (astrid-listening.gif) + idle still (astrid-idle.png)
 docs/      models.md — stem/ASR models, sizes, sha law

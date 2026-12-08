@@ -1,0 +1,34 @@
+#!/bin/sh
+# astrid-backup — what astrid-backup.service (oneshot, 04:30) runs. Matches the
+# backups: block of the charter: /var/backups/astrid/{home,etc}-YYYY-MM-DD.tar.gz,
+# gzip -t verified, keep-last-7. Copy to /usr/local/bin/astrid-backup.sh (0755).
+# astrid-ship.timer runs an hour later and pushes the warehouse set off-box.
+set -eu
+DEST="${ASTRID_BACKUP_DEST:-/var/backups/astrid}"
+HOME_DIR="${ASTRID_BACKUP_HOME:-/home/bot}"     # the charter's sole operator account
+KEEP="${ASTRID_BACKUP_KEEP:-7}"
+LOG="${ASTRID_BACKUP_LOG:-/var/log/astrid-backup.log}"
+day=$(date -u +%F)
+
+mkdir -p "$DEST"
+made=""
+if [ -d /etc/astrid ]; then
+  tar czf "$DEST/etc-$day.tar.gz" -C / etc/astrid etc/netplan 2>/dev/null || \
+    { echo "$(date -u +%FT%TZ) FAILED etc tar" >> "$LOG"; exit 1; }
+  made="$made $DEST/etc-$day.tar.gz"
+fi
+if [ -d "$HOME_DIR" ]; then
+  tar czf "$DEST/home-$day.tar.gz" -C "$HOME_DIR" \
+      --exclude=astrid-models --exclude=.cache . || \
+    { echo "$(date -u +%FT%TZ) FAILED home tar" >> "$LOG"; exit 1; }
+  made="$made $DEST/home-$day.tar.gz"
+fi
+[ -n "$made" ] || { echo "nothing to back up"; exit 0; }
+
+for f in $made; do
+  gzip -t "$f" || { echo "$(date -u +%FT%TZ) VERIFY-FAILED $f" >> "$LOG"; exit 1; }
+done
+for pat in etc home; do
+  ls -1t "$DEST"/$pat-*.tar.gz 2>/dev/null | tail -n "+$((KEEP+1))" | while read -r old; do rm -f "$old"; done
+done
+echo "$(date -u +%FT%TZ) backup ok$made" >> "$LOG"

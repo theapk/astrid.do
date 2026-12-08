@@ -1,11 +1,12 @@
 #!/bin/sh
 # astrid cadence wrapper — what /etc/systemd/system/astrid-*.service calls.
-# Copy to /usr/local/bin/astrid-cadence.sh and point the env at your layout.
+# Copy to /usr/local/bin/astrid-cadence.sh (0755). These are the shipped
+# defaults and match install/README.md §3; edit the ones your layout differs on.
 set -eu
-export ASTRID_TOOLS="/opt/astrid/tools"
-export ASTRID_CHARTER="/var/lib/astrid/charter.json"
-export ASTRID_GRAMMAR="/opt/astrid/assets/grammar.gbnf"
-export ASTRID_ALERT_CHAT="000000000"          # drift-alert chat id
-# export ASTRID_ALERT_TOKEN="/etc/astrid/tg-token"  # path to token file (0600)
-export ASTRID_WAREHOUSE_HOST="warehouse.example.invalid"
+export ASTRID_TOOLS="/opt/astrid/tools"                  # sudo cp -r tools assets /opt/astrid/
+export ASTRID_CHARTER="/etc/astrid/charter.json"          # the compiled charter
+export ASTRID_GRAMMAR="/opt/astrid/assets/grammar.gbnf"   # decode-time pin
+export ASTRID_ALERT_TOKEN="/etc/astrid/alert.token"       # 0600, one line: the bot token
+export ASTRID_ALERT_CHAT="000000000"                      # your drift-alert chat id
+export ASTRID_WAREHOUSE_HOST="warehouse.example.invalid"  # ship leg target
 exec /opt/astrid/tools/cadence.sh "$@"

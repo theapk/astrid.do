@@ -30,7 +30,9 @@ if __name__ == "__main__":
         print("\n".join(FAILS))
         sys.exit(1)
     src_p = pathlib.Path(src)
-    out = src_p.with_suffix(".json")
+    # second arg wins; default keeps the compiled file beside its source
+    out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else src_p.with_suffix(".json")
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(charter, indent=2) + "\n")
-    print(f"COMPILED {src_p.name} -> {out.name} rev {charter['revision']} "
+    print(f"COMPILED {src_p.name} -> {out} rev {charter['revision']} "
           f"invariants {len(charter['invariants'])} goals {len(charter['goals'])}")
