@@ -524,7 +524,8 @@
   <span class="k">tailscale</span>: <span class="v">203.0.113.10</span></pre></div>
 
           <div class="note"><span class="idx">01</span><p><b>revision</b> is bumped by you, never by the model. Every drift report
-            names the revision it was checked against.</p></div>
+            names the revision it was checked against — this worked file sits at 1, and the reference
+            box’s reports say rev 7.</p></div>
 
           <div class="chunk"><pre><span class="k">network</span>:
   <span class="k">exposure</span>:
@@ -550,14 +551,14 @@
             mechanism that exists today. The compile-today law, applied to everything.</p></div>
 
           <div class="chunk"><pre><span class="k">autonomy</span>:            <span class="c"># L0 watch · L1 propose</span>
-  <span class="k">default</span>: <span class="v">L1</span>       <span class="c"># L2 apply-with-review · L3 never</span>
+  <span class="k">default</span>: <span class="v">L1</span>       <span class="c"># L2 apply-with-review · L3 self-apply</span>
   <span class="k">domains</span>:
     <span class="k">services</span>:   <span class="v">L1</span>
     <span class="k">filesystem</span>: <span class="v">L0</span>  <span class="c"># read-only observations</span>
     <span class="k">secrets</span>:    <span class="v">L0</span>  <span class="c"># never creates or reads</span><span class="tag">[04]</span></pre></div>
 
           <div class="note"><span class="idx">04</span><p>Autonomy is per domain and lives in the file, so privilege is
-            written down instead of assumed. L3 is not granted on this box.</p></div>
+            written down instead of assumed. L3 is not granted on this box — it is a field, not a setting anyone can flip from a plan.</p></div>
 
           <div class="chunk"><pre><span class="k">invariants</span>:         <span class="c"># machine-checked every reconcile</span>
   - <span class="v">"daemon 7731 binds loopback only"</span>
@@ -878,9 +879,10 @@ python3 tools/gate.py /var/lib/astrid/plan.json charter/example.json</pre>
             <div class="step">
               <div class="no">01</div>
               <div class="in">
-                <p>Clone it and read the machine described in one file. Nothing else to install for these checks.</p>
+                <p>Clone it and read what the reconciler wrote about a machine that matches its charter.</p>
                 <pre>git clone https://github.com/theapk/astrid.do &amp;&amp; cd astrid.do
-python3 -c "import json;d=json.load(open('examples/drift.json'));print(len(d['facts']),'facts · rev',d['charter_revision'])"</pre>
+python3 -c "import json;print(json.load(open('examples/drift.json'))['summary'])"
+<span class="c"># all 10 invariants hold; machine matches charter rev 7</span></pre>
               </div>
             </div>
             <div class="step">
@@ -893,16 +895,17 @@ python3 -c "import json;d=json.load(open('examples/drift.json'));print(len(d['fa
             <div class="step">
               <div class="no">03</div>
               <div class="in">
-                <p>Point reconcile at your own box instead of the worked example. It will refuse to run on facts it cannot read — which is the point.</p>
-                <pre>python3 tools/charter_compile.py charter/example.yaml /tmp/my.json
-python3 tools/reconcile.py /tmp/my.json</pre>
+                <p>Now point it at the machine you are sitting at. Compile, reconcile, and read what it says about your box.</p>
+                <pre>python3 tools/charter_compile.py charter/example.yaml charter/example.json
+python3 tools/reconcile.py charter/example.json</pre>
               </div>
             </div>
           </div>
         </div>
         <p class="fignote">
-          Steps 1 and 2 run anywhere and print the same numbers. Step 3 prints drift against <i>your</i>
-          machine, so expect a list, not a clean sheet — the worked example describes a box that is not yours.
+          Steps 01 and 02 print the same lines on any machine. Step 03 does not: the worked charter describes
+          a box that is not yours, so expect <span class="mono">severity: high</span> and a list of what is
+          absent. That list is the product working, not the product failing.
         </p>
       </figure>
 
