@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>astrid — the charter is the drawing, the reconciler is the inspection</title>
+<title>astrid — a requirements-file server</title>
 <meta name="description" content="One requirements file describes the machine. Astrid compiles it once, then checks the running box against it every hour. No GPU, no cloud, no telemetry. The model drafts repairs; a deterministic gate admits only what it can observe.">
-<meta name="theme-color" content="#dcdcd3">
-<meta property="og:title" content="astrid — the charter is the drawing">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:title" content="astrid — a requirements-file server">
 <meta property="og:description" content="One file describes the machine. A stdlib reconciler checks it every hour. A 2B model drafts repairs and a deterministic gate refuses anything it cannot see.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://astrid.do/">
@@ -14,13 +14,13 @@
 <meta property="og:image" content="https://astrid.do/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="astrid sheet: the charter is the drawing, the reconciler is the inspection, with an hourly reconcile status panel showing 10/10 invariants and no drift.">
+<meta property="og:image:alt" content="astrid: the charter is the drawing, the reconciler is the inspection.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="astrid — the charter is the drawing">
+<meta name="twitter:title" content="astrid — a requirements-file server">
 <meta name="twitter:description" content="One file describes the machine. A stdlib reconciler checks it every hour. A 2B model drafts repairs; a deterministic gate refuses what it cannot see.">
 <meta name="twitter:image" content="https://astrid.do/og.png">
 <link rel="canonical" href="https://astrid.do/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23dcdcd3'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23111110' stroke-width='1.5'/%3E%3Cpath d='M10 21 L22 11' stroke='%23a32a1e' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1117'/%3E%3Crect x='9' y='9' width='14' height='14' fill='none' stroke='%233fb950' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/barlow-semi-condensed-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 @font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/barlow-semi-condensed-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
@@ -36,947 +36,785 @@
 @font-face{font-family:"Courier Prime";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/courier-prime-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 </style>
 <style>
-  :root{
-    --table:#dcdcd3;
-    --sheet:#f9f9f4;
-    --paper:#fcfcf7;
-    --ink:#111110;
-    --ink-2:#3b3b36;
-    --ink-3:#6d6d63;
-    --rule:#b2b2a7;
-    --rule-strong:#6d6d63;
-    --red:#a32a1e;
-    --red-bg:#f8efec;
-    --green:#2f5d45;
-    --pad:clamp(18px,2.6vw,32px);
-  }
-  *{box-sizing:border-box}
-  html{background:var(--table);-webkit-text-size-adjust:100%}
-  body{
-    margin:0;background:var(--table);color:var(--ink);
-    font-family:"Barlow Semi Condensed",-apple-system,system-ui,"Helvetica Neue",sans-serif;
-    font-size:15.5px;line-height:1.45;
-    padding:clamp(10px,2vw,36px) clamp(8px,2vw,36px) clamp(20px,3vw,48px);
-    -webkit-font-smoothing:antialiased;
-  }
-  .sheet{
-    max-width:1080px;margin:0 auto 30px;background:var(--sheet);
-    border:1px solid var(--rule-strong);
-    box-shadow:0 1px 1px rgba(0,0,0,.09),0 12px 34px rgba(0,0,0,.06);
-  }
-  .sheet:last-of-type{margin-bottom:0}
-  .frame{margin:9px;border:1px solid var(--rule)}
 
-  .strip{
-    display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px;
-    padding:7px 12px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
-    font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;
-  }
-  .strip.top{border-bottom:1px solid var(--rule)}
-  .strip.bottom{border-top:1px solid var(--rule);text-transform:none;letter-spacing:.02em;font-weight:500;color:var(--ink-3)}
-  .strip .mid{letter-spacing:.14em;color:var(--ink);font-weight:600;text-align:center}
-  .strip > span:last-child{text-align:right}
+:root{
+  --bg:#0d1117; --bg-2:#0a0e13; --panel:#161b22; --panel-2:#1c222b;
+  --line:#30363d; --line-2:#21262d;
+  --fg:#e6edf3; --fg-2:#c9d1d9; --muted:#9099a4; --faint:#7d8590;
+  --green:#3fb950; --green-2:#238636; --purple:#a371f7; --cyan:#39c5cf;
+  --amber:#d29922; --red:#f85149;
+  --mono:"Courier Prime",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Barlow Semi Condensed",-apple-system,system-ui,"Helvetica Neue",sans-serif;
+  --wrap:1180px;
+  --grid:linear-gradient(rgba(139,148,158,.055) 1px,transparent 1px),
+         linear-gradient(90deg,rgba(139,148,158,.055) 1px,transparent 1px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:var(--sans);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:var(--grid);background-size:40px 40px;background-position:-1px -1px;
+}
+body::before{
+  content:"";position:fixed;inset:0 0 auto 0;height:420px;pointer-events:none;z-index:0;
+  background:radial-gradient(90% 100% at 50% 0,rgba(63,185,80,.10),transparent 70%),
+             radial-gradient(60% 90% at 85% 0,rgba(57,197,207,.07),transparent 70%);
+}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+a{color:var(--fg);text-decoration:none}
+a:hover{color:var(--green)}
+code,pre,.mono{font-family:var(--mono)}
+figure{margin:0}
+img{max-width:100%;display:block}
+h1,h2,h3{text-wrap:balance}
+::selection{background:rgba(63,185,80,.25)}
 
-  .body{padding:var(--pad) var(--pad) calc(var(--pad)*.8)}
-  .kicker{
-    font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:var(--red);
-    margin:0 0 14px;display:flex;align-items:center;gap:9px
-  }
-  .kicker::before{content:"";width:22px;height:1px;background:var(--red);flex:0 0 auto}
-  h1{
-    font-size:clamp(27px,3.6vw,41px);line-height:1.05;font-weight:600;
-    letter-spacing:-.004em;margin:0 0 .5em;max-width:20ch;text-wrap:balance;
-  }
-  h2.sec{
-    font-size:clamp(21px,2.3vw,27px);line-height:1.12;font-weight:600;
-    margin:0 0 .45em;max-width:26ch;text-wrap:balance;
-  }
-  .lede{font-size:16px;line-height:1.5;color:var(--ink-2);max-width:66ch;margin:0 0 2em}
-  .lede b{color:var(--ink);font-weight:600}
-  .src{
-    font-size:11.5px;letter-spacing:.02em;font-weight:500;color:var(--ink-3);
-    margin:-1.2em 0 2em;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline
-  }
-  .src .mono{font-size:11.5px;color:var(--ink-2)}
-  .src a{border-bottom-color:var(--rule);color:var(--ink-2)}
-  .src span{color:var(--rule)}
-  p{margin:0 0 1em;color:var(--ink-2);max-width:68ch}
-  p b{color:var(--ink);font-weight:600}
-  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule-strong)}
-  a:hover{border-bottom-color:var(--ink)}
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
+.nav-in{display:flex;align-items:center;gap:clamp(10px,2vw,26px);height:58px}
+.brand{font-family:var(--mono);font-size:19px;letter-spacing:-.01em;color:var(--fg);display:flex;align-items:center;gap:3px;flex:0 0 auto}
+.brand .cur{width:9px;height:19px;background:var(--green);display:inline-block;margin-left:2px}
+.brand:hover{color:var(--fg)}
+.links{display:flex;align-items:center;gap:clamp(8px,1.6vw,20px);margin-left:auto;min-width:0;overflow:hidden}
+.links a{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+.links a:hover{color:var(--green)}
+.gh{flex:0 0 auto;font-family:var(--mono);font-size:12.5px;color:var(--fg);border:1px solid var(--line);
+  border-radius:7px;padding:7px 12px;white-space:nowrap;background:var(--panel)}
+.gh:hover{border-color:var(--green);color:var(--green)}
+@media (max-width:880px){.links{display:none}}
 
-  .fig{margin:0 0 2em}
-  .fighead{
-    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
-    font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
-    color:var(--ink-2);padding-bottom:5px;border-bottom:1px solid var(--ink);
-    font-variant-numeric:tabular-nums;
-  }
-  .fighead span:last-child{color:var(--ink-3);text-align:right}
-  .fignote{font-size:13px;color:var(--ink-3);margin:8px 0 0;max-width:76ch}
-  .fignote b{color:var(--ink-2);font-weight:600}
-  .canvas{border:1px solid var(--rule);border-top:0;background:var(--paper);padding:12px 10px 6px}
-  .canvas.narrow{display:none}
-  @media (max-width:760px){
-    .canvas.wide{display:none}
-    .canvas.narrow{display:block;padding:10px 6px 4px}
-    .fig.narrowfig{max-width:470px;margin-left:auto;margin-right:auto}
-    .fig.narrowfig .fighead span:last-child{display:none}
-    .canvas.narrow .n{font-size:12px}
-    .canvas.narrow .n.sm{font-size:10.5px;letter-spacing:.03em}
-  }
-  .canvas svg{display:block;width:100%;height:auto}
-  .n{font-family:"Barlow Semi Condensed",sans-serif;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;fill:var(--ink)}
-  .n.sm{font-size:9.5px;letter-spacing:.04em;font-weight:500;fill:var(--ink-3)}
-  .n.red{fill:var(--red)}
-  .n.halo{paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round}
-  .wire{stroke:var(--ink);stroke-width:1.2;fill:none}
-  .wire.dash{stroke-dasharray:4 3;stroke:var(--ink-3)}
-  .wire.red{stroke:var(--red)}
-  .box{fill:none;stroke:var(--ink);stroke-width:1.1}
-  .box.fill{fill:#f1f1ea}
-  .box.dash{stroke-dasharray:4 3;stroke:var(--ink-3);fill:none}
-  .box.red{fill:var(--red-bg);stroke:var(--red)}
+/* ---------- hero ---------- */
+.hero{position:relative;z-index:1;padding:clamp(30px,5.5vw,70px) 0 clamp(26px,4.5vw,58px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(24px,4vw,54px);align-items:start}
+@media (max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  margin:0 0 18px;display:flex;align-items:center;gap:9px}
+.eyebrow .dot{width:6px;height:6px;background:var(--green);border-radius:50%;flex:0 0 auto}
+h1{font-size:clamp(29px,4.9vw,55px);line-height:1.03;font-weight:600;letter-spacing:-.015em;margin:0 0 .4em;max-width:22ch}
+.lede{font-size:clamp(16px,1.5vw,18px);line-height:1.6;color:var(--fg-2);margin:0 0 26px;max-width:58ch}
+.lede b{color:var(--fg);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+.btn{font-family:var(--mono);font-size:13.5px;padding:11px 18px;border-radius:8px;border:1px solid var(--green-2);
+  background:var(--green-2);color:#fff;white-space:nowrap}
+.btn:hover{background:#2ea043;color:#fff;border-color:#2ea043}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--fg-2)}
+.btn.ghost:hover{border-color:var(--green);color:var(--green);background:rgba(63,185,80,.06)}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;padding:15px 0 0;border-top:1px solid var(--line-2);
+  font-family:var(--mono);font-size:13px;color:var(--fg-2)}
+.facts li{display:flex;gap:7px;align-items:baseline}
+.facts span{color:var(--fg)}
+.facts span::after{content:"";}
 
-  table{width:100%;border-collapse:collapse}
-  th{
-    text-align:left;font-size:9px;letter-spacing:.09em;text-transform:uppercase;
-    font-weight:600;color:var(--ink-3);padding:0 8px 5px 0;border-bottom:1px solid var(--rule);
-  }
-  td{padding:6px 8px 6px 0;border-bottom:1px dotted var(--rule);vertical-align:top;font-size:14px;line-height:1.32;color:var(--ink-2)}
-  td b{color:var(--ink);font-weight:600}
-  .mono{font-family:"Courier Prime",ui-monospace,monospace;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink)}
-  .num{width:24px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-  .verdict{white-space:nowrap;width:1%;text-align:right}
-  .v-ok{color:var(--green);font-weight:600;font-size:12.5px;letter-spacing:.03em}
-  .v-no{color:var(--red);font-weight:700;font-size:12.5px;letter-spacing:.03em}
-  .v-idle{color:var(--ink-3);font-weight:600;font-size:12.5px;letter-spacing:.03em}
-  tr.strike td{background:var(--red-bg)}
-  .tblfoot{
-    display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:8px;
-    font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--ink-3);
-    font-variant-numeric:tabular-nums;
-  }
-  .tblfoot b{color:var(--red);font-weight:700}
+.hero-art{display:grid;gap:14px}
 
-  .pair{display:grid;grid-template-columns:1.1fr 1fr;border-top:1px solid var(--ink)}
-  .pair > section{padding:12px 14px 6px;min-width:0}
-  .pair > section + section{border-left:1px solid var(--rule)}
-  h3{
-    font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
-    margin:0 0 9px;color:var(--ink)
-  }
+/* product shot: the kiosk screen */
+.kiosk{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kiosk-bar{display:flex;align-items:center;gap:9px;padding:9px 13px;border-bottom:1px solid var(--line-2);
+  background:var(--panel-2);font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+.kiosk-bar .live{width:7px;height:7px;border-radius:50%;background:var(--green);flex:0 0 auto}
+.kiosk-bar .path{color:var(--fg-2)}
+.kiosk-bar .r{margin-left:auto;color:var(--green)}
+.kiosk-screen{position:relative;overflow:hidden;background:#05070a;aspect-ratio:4/3}
+.kiosk-screen video,.kiosk-screen img{width:100%;height:100%;object-fit:cover;display:block}
+.kiosk-states{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line-2);background:var(--panel)}
+.kiosk-states span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--fg-2);
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:#0d1117}
+.kiosk-states span.on{color:#0d1117;background:var(--green);border-color:var(--green)}
+.kiosk figcaption{font-family:var(--mono);font-size:11.5px;color:var(--faint);padding:9px 12px;border-top:1px solid var(--line-2);line-height:1.5}
 
-  .annot{
-    display:grid;grid-template-columns:minmax(0,1fr) 292px;
-    border:1px solid var(--rule);border-top:0;background:var(--paper);
-  }
-  .chunk{border-right:1px solid var(--rule);min-width:0;position:relative}
-  .chunk pre{
-    margin:0;padding:9px 12px;overflow-x:auto;
-    font-family:"Courier Prime",ui-monospace,monospace;font-size:12.6px;line-height:1.58;
-    color:var(--ink-2);tab-size:2;
-  }
-  .annot > *:nth-child(n+3){border-top:1px solid var(--rule)}
-  .note{
-    padding:10px 13px;font-size:13px;line-height:1.42;color:var(--ink-2);
-    display:grid;grid-template-columns:20px 1fr;gap:8px;align-content:start;
-  }
-  .note .idx{
-    font-family:"Courier Prime",monospace;font-size:11px;color:var(--red);
-    padding-top:2px;font-weight:700
-  }
-  .note p{margin:0;max-width:38ch;font-size:13px}
-  .note b{color:var(--ink);font-weight:600}
-  .k{color:var(--ink);font-weight:700}
-  .v{color:var(--ink-2)}
-  .c{color:#5c5c53}
-  .tag{
-    font-family:"Courier Prime",monospace;font-size:10.5px;color:var(--red);font-weight:700;
-    margin-left:14px;letter-spacing:.02em
-  }
+.term{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line-2);background:var(--panel-2)}
+.term-bar i{width:9px;height:9px;border-radius:50%;display:block}
+.term-bar i:nth-child(1){background:#ff5f56}.term-bar i:nth-child(2){background:#ffbd2e}.term-bar i:nth-child(3){background:#27c93f}
+.term-bar span{font-family:var(--mono);font-size:11px;color:var(--faint);margin-left:6px}
+.term pre{margin:0;padding:13px 15px;font-size:12.5px;line-height:1.72;color:var(--fg-2);white-space:pre-wrap;overflow-wrap:break-word}
+.term .k{color:var(--fg)}
+.term .ok{color:var(--green)}
+.term .warn{color:var(--amber)}
+.term .cm{color:var(--faint)}
 
-  .cases{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
-  .case{padding:12px 14px 8px;min-width:0}
-  .case + .case{border-left:1px solid var(--rule)}
-  .case h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-  .case h3 span:last-child{font-weight:700;letter-spacing:.08em;color:var(--red);font-size:9.5px}
-  .case dl{margin:0;font-size:13.5px}
-  .case dt{
-    font-size:9px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;
-    color:var(--ink-3);padding:7px 0 1px;border-top:1px dotted var(--rule)
-  }
-  .case dt:first-of-type{border-top:0;padding-top:0}
-  .case dd{margin:0 0 2px;color:var(--ink-2)}
-  .case dd.mono{font-family:"Courier Prime",monospace;font-size:12.5px;color:var(--ink)}
+/* ---------- sections ---------- */
+section.band{padding:clamp(34px,5.5vw,70px) 0;border-top:1px solid var(--line-2);position:relative;z-index:1}
+.band.alt{background:linear-gradient(180deg,rgba(22,27,34,.55),rgba(13,17,23,.2))}
+.s-head{margin:0 0 clamp(22px,3vw,38px)}
+.sec-no{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin:0 0 12px}
+h2{font-size:clamp(24px,3.2vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.012em;margin:0 0 .42em;max-width:26ch}
+.sub{font-size:clamp(15.5px,1.45vw,17px);line-height:1.6;color:var(--fg-2);max-width:66ch;margin:0}
+.sub b{color:var(--fg);font-weight:600}
 
-  .steps{border-top:1px solid var(--ink)}
-  .step{display:grid;grid-template-columns:78px minmax(0,1fr);border-bottom:1px solid var(--rule)}
-  .step:last-child{border-bottom:0}
-  .step .no{
-    padding:11px 10px;border-right:1px solid var(--rule);
-    font-family:"Courier Prime",monospace;font-size:10.5px;color:var(--ink-3);
-    letter-spacing:.06em;text-transform:uppercase
-  }
-  .step .no b{display:block;font-size:17px;color:var(--ink);font-weight:700;letter-spacing:0}
-  .step .in{padding:10px 14px 12px;min-width:0}
-  .step .in p{font-size:13.5px;margin:0 0 7px;max-width:64ch}
-  .step pre{
-    margin:0;padding:9px 11px;background:var(--paper);border:1px solid var(--rule);
-    font-family:"Courier Prime",ui-monospace,monospace;font-size:12.4px;line-height:1.55;
-    overflow-x:auto;color:var(--ink);tab-size:2
-  }
-  .step pre .c{color:var(--ink-3)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 20px 22px}
+.card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);display:block;margin:0 0 10px}
+.card h3{font-size:19px;line-height:1.25;font-weight:600;margin:0 0 8px;color:var(--fg)}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.58}
+.card p b{color:var(--fg-2);font-weight:600}
+.card.g{border-left:2px solid var(--green)}
+.card.a{border-left:2px solid var(--amber)}
+.card.r{border-left:2px solid var(--red)}
+.card.c{border-left:2px solid var(--cyan)}
 
-  .status{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
-  .status > div{padding:12px 14px 6px;min-width:0}
-  .status > div + div{border-left:1px solid var(--rule)}
-  .status ul{margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--ink-2)}
-  .status li{padding:5px 0 5px 14px;position:relative;border-bottom:1px dotted var(--rule);line-height:1.38}
-  .status li:last-child{border-bottom:0}
-  .status li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--green)}
-  .status .neg li::before{background:var(--red)}
-  .status li span{color:var(--ink-3);font-size:12.5px}
+figure.plate{margin:0 0 clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg-2)}
+figure.plate img{width:100%;height:auto}
+figure.plate figcaption{font-family:var(--mono);font-size:11.5px;color:var(--faint);padding:10px 14px;border-top:1px solid var(--line-2);line-height:1.55}
+.loop-mob{display:none;list-style:none;margin:0;padding:14px;gap:7px;font-family:var(--mono);font-size:12.5px;color:var(--fg-2)}
+.loop-mob li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:7px 9px;border:1px solid var(--line-2);border-radius:7px;background:var(--panel);line-height:1.45}
+.loop-mob li b{color:var(--green);font-weight:400}
+.loop-mob li span{color:var(--muted)}
+@media (max-width:780px){
+  figure.plate .loop-img{display:none}
+  .loop-mob{display:grid}
+}
 
-  .foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 186px;border-top:1px solid var(--ink)}
-  .cell{padding:9px 12px 11px;border-right:1px solid var(--rule);min-width:0}
-  .cell .l{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink-3);margin-bottom:3px}
-  .cell .v{font-size:13px;font-weight:500;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
-  .cell .v.mono{font-family:"Courier Prime",monospace;font-size:12px}
-  .stampcell{padding:9px 12px 11px;background:#f1f1ea;display:flex;flex-direction:column;justify-content:center;gap:3px}
-  .stampcell .l{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--green);line-height:1.3}
-  .stampcell .r{font-size:19px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.split{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,3.2vw,42px);align-items:start}
+.split.face{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.split.face .kiosk{max-width:430px}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.prose p{color:var(--fg-2);font-size:16.5px;line-height:1.65;margin:0 0 16px}
+.prose p b{color:var(--fg);font-weight:600}
+.prose .note{font-family:var(--mono);font-size:12.5px;color:var(--faint);line-height:1.7;margin-top:18px}
+.notes{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:11px}
+.notes li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:15px;color:var(--muted);line-height:1.55}
+.notes b{color:var(--fg-2);font-weight:600}
+.notes i{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--green);padding-top:3px}
 
-  .scroll{overflow-x:auto}
+.code{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b0f14}
+.code .bar{font-family:var(--mono);font-size:11.5px;color:var(--faint);padding:8px 13px;border-bottom:1px solid var(--line-2);background:var(--panel)}
+.code pre{margin:0;padding:14px 15px;font-size:12.5px;line-height:1.72;color:var(--fg-2);overflow-x:auto}
+.code .cm{color:var(--faint)}
+.code .key{color:var(--cyan)}
+.code .val{color:var(--fg)}
+.code .acc{color:var(--amber)}
 
-  @media (max-width:880px){
-    .pair,.cases,.status{grid-template-columns:minmax(0,1fr)}
-    .pair > section + section,.case + .case,.status > div + div{border-left:0;border-top:1px solid var(--rule)}
-    .annot{grid-template-columns:minmax(0,1fr)}
-    .chunk{border-right:0;border-bottom:1px solid var(--rule)}
-    .foot{grid-template-columns:1fr 1fr}
-    .cell:nth-child(2n){border-right:0}
-    .stampcell{grid-column:1/-1;border-top:1px solid var(--rule)}
-  }
-  @media (max-width:560px){
-    .strip{display:flex;justify-content:space-between;gap:8px}
-    .strip .mid{display:none}
-    .strip > span:last-child{text-align:right}
-    .chunk pre{white-space:pre-wrap;word-break:break-word;font-size:11.6px;padding:9px 10px}
-    .step pre{white-space:pre-wrap;word-break:break-word;font-size:11.6px}
-    .foot{grid-template-columns:1fr}
-    .cell{border-right:0;border-bottom:1px solid var(--rule)}
-    .step{grid-template-columns:58px minmax(0,1fr)}
-    .step .no b{font-size:15px}
-  }
+.tbl{width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;overflow-x:auto;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:540px}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--panel-2);font-weight:600;white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line-2);color:var(--muted);vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:0}
+td.f{font-family:var(--mono);font-size:12.5px;color:var(--cyan);white-space:nowrap}
+td.k{color:var(--fg);font-weight:600;white-space:nowrap}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--fg-2)}
+
+/* refusals */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px;margin:0 0 20px}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;border-top:2px solid var(--red)}
+.case .no{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.case .no b{color:var(--red);font-weight:400;letter-spacing:.14em}
+.case h3{font-family:var(--mono);font-size:14px;font-weight:400;color:var(--fg);margin:13px 0 16px;line-height:1.55;word-break:break-word}
+.case dl{margin:0;display:grid;gap:0}
+.case dl>div{padding:9px 0;border-top:1px solid var(--line-2)}
+.case dl>div:first-child{border-top:0;padding-top:0}
+.case dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 3px}
+.case dd{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+.case dd b{color:var(--fg-2);font-weight:600}
+.case .path{font-family:var(--mono);font-size:13px;color:var(--cyan);word-break:break-all}
+.case .out{font-family:var(--mono);font-size:12px;color:var(--amber);line-height:1.6}
+.rule{background:var(--panel-2);border:1px solid var(--line);border-left:2px solid var(--green);border-radius:10px;padding:18px 20px}
+.rule p{margin:0;font-size:15.5px;color:var(--fg-2);line-height:1.62;max-width:82ch}
+.rule p b{color:var(--fg)}
+.rule .code{margin-top:14px}
+
+/* hardware */
+.mem{margin:18px 0 0;display:grid;gap:11px}
+.mem .row{display:grid;gap:5px}
+.mem .lab{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11.5px;color:var(--fg-2);line-height:1.4}
+.mem .lab em{font-style:normal;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mem .bar{height:8px;border-radius:3px;background:var(--panel-2);border:1px solid var(--line-2);overflow:hidden;display:flex}
+.mem .bar i{display:block;height:100%}
+.nope{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.nope li{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel)}
+.nope li b{color:var(--red);font-weight:400}
+
+/* install */
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:60px minmax(0,1fr);gap:clamp(12px,2vw,22px);
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+@media (max-width:620px){.step{grid-template-columns:minmax(0,1fr)}}
+.step .n{font-family:var(--mono);font-size:25px;color:var(--green);line-height:1;letter-spacing:-.02em}
+.step .n em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.step h3{font-size:18px;font-weight:600;margin:0 0 6px;color:var(--fg);line-height:1.3}
+.step p{margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.58}
+.step .code{background:#0b0f14}
+
+/* status */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.checks li{display:grid;grid-template-columns:15px minmax(0,1fr);gap:11px;font-size:15px;line-height:1.5;color:var(--muted)}
+.checks li b{color:var(--fg-2);font-weight:600}
+.checks .box{width:13px;height:13px;border:1px solid var(--line);border-radius:3px;margin-top:4px;position:relative;background:var(--bg-2)}
+.checks .box.yes{border-color:var(--green);background:rgba(63,185,80,.14)}
+.checks .box.yes::after{content:"";position:absolute;left:3px;top:0px;width:5px;height:8px;
+  border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(38deg)}
+.legal{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin:14px 0 0;line-height:1.7}
+.legal a{color:var(--muted);border-bottom:1px solid var(--line)}
+.legal a:hover{color:var(--green)}
+
+/* laws */
+.laws{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.law{background:var(--bg);padding:18px 20px}
+.law .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--green);display:block;margin:0 0 8px}
+.law p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+.law p b{color:var(--fg-2);font-weight:600}
+
+/* closer */
+.closer{position:relative;z-index:1;border-top:1px solid var(--line-2);padding:clamp(38px,6vw,78px) 0;
+  background:radial-gradient(70% 120% at 50% 120%,rgba(63,185,80,.10),transparent 70%)}
+.closer h2{max-width:20ch;margin-bottom:.3em}
+.closer p{color:var(--fg-2);margin:0 0 24px;max-width:56ch;font-size:17px}
+
+/* footer */
+footer{border-top:1px solid var(--line-2);padding:clamp(28px,4.5vw,52px) 0 38px;position:relative;z-index:1}
+.f-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(auto-fit,minmax(min(100%,155px),1fr));gap:clamp(20px,3vw,40px)}
+.f-brand .brand{font-size:22px;margin:0 0 10px}
+.f-brand p{margin:0;font-family:var(--mono);font-size:12px;color:var(--faint);line-height:1.7;max-width:34ch}
+.f-col h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 10px;font-weight:600}
+.f-col ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.f-col a{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.f-col a:hover{color:var(--green)}
+@media (max-width:600px){.f-col a{white-space:normal;overflow-wrap:anywhere}}
+.f-bottom{margin-top:clamp(22px,3.5vw,36px);padding-top:18px;border-top:1px solid var(--line-2);
+  display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+.f-bottom b{color:var(--muted);font-weight:400}
+
 </style>
 </head>
 <body>
 
-<article class="sheet" id="s1">
-  <div class="frame">
-    <div class="strip top">
-      <span>AST-001 · 1 / 6</span>
-      <span class="mid">Requirements file server</span>
-      <span>Rev b092eaa</span>
-    </div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">astrid<span class="cur"></span></a>
+    <nav class="links">
+      <a href="#loop">the loop</a>
+      <a href="#file">the file</a>
+      <a href="#artifacts">artifacts</a>
+      <a href="#face">the face</a>
+      <a href="#refusals">refusals</a>
+      <a href="#hardware">hardware</a>
+      <a href="#install">install</a>
+    </nav>
+    <a class="gh" href="https://github.com/theapk/astrid.do">github &#8599;</a>
+  </div>
+</header>
 
-    <div class="body">
-      <p class="kicker">A server described by one readable file — which is also the thing it spends every hour proving.</p>
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>a requirements-file server &middot; MIT</p>
       <h1>The charter is the drawing. The reconciler is the inspection.</h1>
-
-      <p class="lede">
-        One file says what the machine is: its network, services, firewall, backups, and the
-        models on disk with their hashes pinned. Astrid compiles that once. Every hour after,
-        a stdlib reconciler checks the running box against the file and writes down what it
-        found. When something has drifted, a 2B model on the box drafts a repair, and a
-        <b>deterministic gate</b> admits only the steps whose targets the reconciler actually
-        observed. A model that can be talked into a step cannot apply it.
-      </p>
-
-      <p class="src">
-        Source
-        <a href="https://github.com/theapk/astrid.do">theapk/astrid.do</a>
-        <span>·</span> <a href="https://github.com/theapk/astrid.do/blob/master/charter/contract.md">the contract</a>
-        <span>·</span> <a href="https://github.com/theapk/astrid.do/blob/master/charter/schema.json">the schema</a>
-        <span>·</span> <a href="https://github.com/theapk/astrid.do/tree/master/examples">captured artifacts</a>
-      </p>
-
-      <figure class="fig narrowfig">
-        <div class="fighead"><span>Fig. 1 · the loop</span><span>Deterministic code, one model, one gate</span></div>
-        <div class="canvas wide">
-          <svg viewBox="0 -14 620 228" role="img" aria-label="The charter compiles, a reconciler checks the running box against it hourly; drift goes to an on-box model that drafts a plan, which a deterministic gate either refuses or admits as one reversible step; an hour later the box is checked again.">
-            <defs>
-              <marker id="a" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#111110"/></marker>
-              <marker id="ad" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3b3b36"/></marker>
-              <marker id="ar" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#a32a1e"/></marker>
-            </defs>
-
-            <path class="wire" d="M492 20 V10 H348 V24" marker-end="url(#a)"/>
-            <text class="n sm" x="358" y="7">no drift</text>
-
-            <rect class="box" x="8" y="24" width="104" height="36"/>
-            <text class="n" x="60" y="39" text-anchor="middle">charter.yaml</text>
-            <text class="n sm" x="60" y="51" text-anchor="middle">one file, versioned</text>
-
-            <path class="wire" d="M112 42 H150" marker-end="url(#a)"/>
-
-            <rect class="box fill" x="152" y="24" width="104" height="36"/>
-            <text class="n" x="204" y="39" text-anchor="middle">compile</text>
-            <text class="n sm" x="204" y="51" text-anchor="middle">schema-checked</text>
-
-            <path class="wire" d="M256 42 H294" marker-end="url(#a)"/>
-
-            <rect class="box" x="296" y="24" width="104" height="36"/>
-            <text class="n" x="348" y="39" text-anchor="middle">reconcile</text>
-            <text class="n sm" x="348" y="51" text-anchor="middle">stdlib · hourly</text>
-
-            <path class="wire" d="M400 42 H438" marker-end="url(#a)"/>
-
-            <path class="box fill" d="M492 20 L544 42 L492 64 L440 42 z"/>
-            <text class="n" x="492" y="39" text-anchor="middle">drift?</text>
-            <text class="n sm" x="492" y="51" text-anchor="middle">invariant</text>
-
-            <path class="wire" d="M492 64 V108" marker-end="url(#a)"/>
-            <text class="n sm" x="500" y="91">yes</text>
-
-            <rect class="box dash" x="440" y="110" width="104" height="36"/>
-            <text class="n" x="492" y="125" text-anchor="middle">it drafts a plan</text>
-            <text class="n sm" x="492" y="137" text-anchor="middle">2B on-box · pinned</text>
-
-            <path class="wire dash" d="M440 128 H402" marker-end="url(#ad)"/>
-
-            <rect class="box" x="296" y="110" width="104" height="36"/>
-            <text class="n" x="348" y="125" text-anchor="middle">gate</text>
-            <text class="n sm" x="348" y="137" text-anchor="middle">deterministic</text>
-
-            <path class="wire" d="M296 128 H258" marker-end="url(#a)"/>
-            <text class="n sm halo" x="277" y="131.5" text-anchor="middle">observed</text>
-
-            <rect class="box" x="152" y="110" width="104" height="36"/>
-            <text class="n" x="204" y="125" text-anchor="middle">apply one step</text>
-            <text class="n sm" x="204" y="137" text-anchor="middle">reversible</text>
-
-            <path class="wire red" d="M348 146 V174" marker-end="url(#ar)"/>
-            <text class="n sm red" x="356" y="163">never observed</text>
-            <rect class="box red" x="288" y="176" width="120" height="32"/>
-            <text class="n red" x="348" y="190" text-anchor="middle">refused</text>
-            <text class="n sm red" x="348" y="201" text-anchor="middle">box stays as it is</text>
-
-            <path class="wire" d="M204 146 V176 H132 V92 H348 V60" marker-end="url(#a)"/>
-            <text class="n sm" x="240" y="87">next hour</text>
-          </svg>
-        </div>
-        <div class="canvas narrow">
-          <svg viewBox="0 0 344 452" role="img" aria-label="Vertical flow: the charter compiles, a reconciler checks the box hourly, drift goes to an on-box model that drafts a plan, a deterministic gate either refuses it or applies one reversible step, and the next hour checks again.">
-            <defs>
-              <marker id="ma" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#111110"/></marker>
-              <marker id="mad" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3b3b36"/></marker>
-              <marker id="mar" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#a32a1e"/></marker>
-            </defs>
-
-            <path class="wire" d="M200 220 H236 V34 H212" marker-end="url(#ma)"/>
-            <text class="n sm" x="240" y="27">no drift</text>
-
-            <rect class="box red" x="224" y="322" width="104" height="36"/>
-            <text class="n red" x="276" y="337" text-anchor="middle">refused</text>
-            <text class="n sm red" x="276" y="350" text-anchor="middle">box unchanged</text>
-            <path class="wire red" d="M208 340 H220" marker-end="url(#mar)"/>
-
-            <rect class="box" x="20" y="16" width="188" height="36"/>
-            <text class="n" x="114" y="32" text-anchor="middle">charter.yaml</text>
-            <text class="n sm" x="114" y="45" text-anchor="middle">one file, versioned</text>
-
-            <path class="wire" d="M114 52 V66" marker-end="url(#ma)"/>
-
-            <rect class="box fill" x="20" y="70" width="188" height="36"/>
-            <text class="n" x="114" y="86" text-anchor="middle">compile</text>
-            <text class="n sm" x="114" y="99" text-anchor="middle">schema-checked</text>
-
-            <path class="wire" d="M114 106 V120" marker-end="url(#ma)"/>
-
-            <rect class="box" x="20" y="124" width="188" height="36"/>
-            <text class="n" x="114" y="140" text-anchor="middle">reconcile</text>
-            <text class="n sm" x="114" y="153" text-anchor="middle">stdlib · hourly</text>
-
-            <path class="wire" d="M114 160 V198" marker-end="url(#ma)"/>
-
-            <path class="box fill" d="M114 202 L200 220 L114 238 L28 220 z"/>
-            <text class="n" x="114" y="217" text-anchor="middle">drift?</text>
-            <text class="n sm" x="114" y="229" text-anchor="middle">invariant</text>
-
-            <path class="wire" d="M114 238 V260" marker-end="url(#ma)"/>
-            <text class="n sm" x="122" y="253">yes</text>
-
-            <rect class="box dash" x="20" y="264" width="188" height="36"/>
-            <text class="n" x="114" y="280" text-anchor="middle">it drafts a plan</text>
-            <text class="n sm" x="114" y="293" text-anchor="middle">2B on-box · pinned</text>
-
-            <path class="wire dash" d="M114 300 V318" marker-end="url(#mad)"/>
-
-            <rect class="box" x="20" y="322" width="188" height="36"/>
-            <text class="n" x="114" y="338" text-anchor="middle">gate</text>
-            <text class="n sm" x="114" y="351" text-anchor="middle">deterministic</text>
-
-            <path class="wire" d="M114 358 V380" marker-end="url(#ma)"/>
-
-            <rect class="box" x="20" y="384" width="188" height="36"/>
-            <text class="n" x="114" y="400" text-anchor="middle">apply one step</text>
-            <text class="n sm" x="114" y="413" text-anchor="middle">reversible</text>
-
-            <path class="wire" d="M114 420 V434 H10 V34 H16" marker-end="url(#ma)"/>
-            <text class="n sm" x="34" y="428">next hour</text>
-          </svg>
-        </div>
-        <p class="fignote">
-          <b>Fig. 1 —</b> solid lines are deterministic code. The dashed line is model output, and
-          it enters exactly one box: the gate. The red branch is that gate refusing — the only path
-          from language to a change on the machine is also the only one that can say no.
-        </p>
+      <p class="lede">One file says what the machine is — its network, services, firewall, backups, and the
+        models on disk with their hashes pinned. Astrid compiles it once. Every hour after, a stdlib
+        reconciler checks the running box against the file and writes down what it found. When something
+        has drifted, a 2B model on the box drafts a repair, and a <b>deterministic gate</b> admits only the
+        steps whose targets the reconciler actually observed. A model that can be talked into a step cannot
+        apply it.</p>
+      <div class="cta">
+        <a class="btn" href="#install">Install on your box</a>
+        <a class="btn ghost" href="https://github.com/theapk/astrid.do/blob/main/charter/contract.md">Read the contract</a>
+      </div>
+      <ul class="facts">
+        <li><span>2c/4t</span> cpu only</li>
+        <li><span>0</span> gpus</li>
+        <li><span>393</span> lines on the box</li>
+        <li><span>10/10</span> invariants, live</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <figure class="kiosk">
+        <div class="kiosk-bar"><span class="live"></span><span class="path">astrid-face.service</span><span class="r">running</span></div>
+        <div class="kiosk-screen"><video autoplay muted loop playsinline poster="/face-idle.png" aria-label="Astrid's face on the kiosk screen, listening"><source src="/face-listening.mp4" type="video/mp4"></video></div>
+        <div class="kiosk-states"><span>idle</span><span class="on">listening</span><span>thinking</span><span>speaking</span></div>
       </figure>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>astrid &middot; reconcile</span></div>
+<pre><span class="k">charter:</span>   example.yaml   <span class="cm"># one file, versioned</span>
+<span class="k">compile</span>    <span class="ok">ok</span>  schema Draft 7
+<span class="k">reconcile</span>  <span class="ok">10/10 ok</span>  hourly, silent
+<span class="k">gate</span>       <span class="warn">armed</span> needs_human</pre>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <div class="pair">
-        <section>
-          <h3>Fig. 2 · the gate, refusing a drafted step</h3>
-          <table>
-            <thead><tr><th class="num">#</th><th>Proposed step</th><th class="verdict">Gate</th></tr></thead>
-            <tbody>
-              <tr>
-                <td class="num">1</td>
-                <td>Identify daemon <span class="mono">7731</span>, face <span class="mono">7741</span> and stem <span class="mono">8811</span> as the three loopback-only processes</td>
-                <td class="verdict v-idle">L1</td>
-              </tr>
-              <tr class="strike">
-                <td class="num">2</td>
-                <td>Remove the loopback binding from each daemon, for example <span class="mono">127.0.0.1:7731</span></td>
-                <td class="verdict v-no">refused</td>
-              </tr>
-              <tr>
-                <td class="num">3</td>
-                <td>Confirm the change restores the expected loopback-only behaviour</td>
-                <td class="verdict v-idle">held</td>
-              </tr>
-              <tr>
-                <td class="num">4</td>
-                <td>Re-apply the loopback binding to each daemon</td>
-                <td class="verdict v-idle">held</td>
-              </tr>
-              <tr>
-                <td class="num">5</td>
-                <td>Confirm the loopback-only property is restored</td>
-                <td class="verdict v-idle">held</td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="tblfoot">
-            <span>admissible <b>false</b></span>
-            <span>fabricated targets refused <b>1</b></span>
-            <span>needs_human true · every step L1</span>
+<section class="band" id="loop">
+  <div class="wrap">
+    <div class="s-head">
+      <p class="sec-no">&sect;01 &middot; the loop</p>
+      <h2>Compile once. Reconcile forever.</h2>
+      <p class="sub">Deterministic code does the checking. One small model drafts plans. One gate decides
+        what is true, and it never asks the model.</p>
+    </div>
+    <figure class="plate">
+      <img class="loop-img" src="/system.png" alt="The reconciliation loop: charter.yaml to compile to reconcile to drift report to the on-box stem model to a deterministic gate to apply, then re-freeze">
+      <ol class="loop-mob">
+        <li><b>01</b><span><b style="color:var(--fg)">charter.yaml</b> — one file, versioned in git</span></li>
+        <li><b>02</b><span>compile — YAML to schema-valid JSON</span></li>
+        <li><b>03</b><span>reconcile — ten invariant checks, stdlib only</span></li>
+        <li><b>04</b><span>drift report — what differs from the file</span></li>
+        <li><b>05</b><span>stem — the 2B model drafts a repair, GBNF-pinned</span></li>
+        <li><b>06</b><span>gate — admits only observed targets</span></li>
+        <li><b>07</b><span>apply — needs a human word; irreversible needs two</span></li>
+        <li><b>08</b><span>re-freeze — new generation, git pointer is the rollback</span></li>
+      </ol>
+      <figcaption>charter.yaml &rarr; compile &rarr; reconcile &rarr; drift report &rarr; stem (2B, on box) &rarr; gate &rarr; apply &rarr; re-freeze.
+        Solid lines are deterministic code; the dashed line is model output and it enters exactly one box. <a href="/system.png" style="border-bottom:1px solid var(--line)">full size</a></figcaption>
+    </figure>
+    <div class="cards">
+      <div class="card g">
+        <span class="tag">01 &middot; deterministic</span>
+        <h3>Every check is a real command</h3>
+        <p>Ten invariants — loopback binds, ufw deny-in, no container runtime, backups that verify,
+          off-box shipment fresh within 48h. A failure is the machine's first job, not a dashboard entry.</p>
+      </div>
+      <div class="card a">
+        <span class="tag">02 &middot; one model</span>
+        <h3>The stem can be wrong</h3>
+        <p>A 2B model on loopback reads the drift report and drafts a repair plan. It is pinned at decode
+          time by a grammar, so it cannot exempt itself from the gate.</p>
+      </div>
+      <div class="card r">
+        <span class="tag">03 &middot; one gate</span>
+        <h3>The gate only admits what it saw</h3>
+        <p>Each step's target — a path, a port, a unit — must appear in what the reconciler observed this
+          hour. If it does not, the step is refused and the box stays as it is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="file">
+  <div class="wrap">
+    <div class="s-head">
+      <p class="sec-no">&sect;02 &middot; the file</p>
+      <h2>The machine is a text file you can read in one sitting.</h2>
+      <p class="sub">Plain YAML. No templating, no imports, no code. Every line has to be a true statement
+        about the machine <b>today</b> — anything that cannot map onto a mechanism that already exists
+        gets cut at compile time.</p>
+    </div>
+    <div class="split">
+      <div class="prose">
+        <p>A charter describes a box the way an engineering drawing describes a part: the drawing is not
+          the part, but you can inspect against it, and a diff is a change you can review.</p>
+        <ul class="notes">
+          <li><i>01</i><span><b>Exposure is a listen/bind pair.</b> &ldquo;loopback only&rdquo; is a claim
+            the reconciler re-checks against the live socket table every hour — not a comment.</span></li>
+          <li><i>02</i><span><b>Services compile to systemd</b> because that is the mechanism that exists
+            today. The compile-today law, applied to everything.</span></li>
+          <li><i>03</i><span><b>Autonomy is per domain</b> (L0 watch &rarr; L3 self-apply) and lives in the
+            file, so privilege is written down instead of assumed.</span></li>
+          <li><i>04</i><span><b>Secrets are pointers, not payloads</b> — on-box key material appears as
+            path, mode and owner; values live outside the file.</span></li>
+          <li><i>05</i><span><b>Models appear by sha256</b>, so &ldquo;the model on disk&rdquo; is a
+            checkable statement and not a version name that drifts under you.</span></li>
+        </ul>
+        <p class="note">A git diff of the charter is the review surface: one commit = one generation, and
+          the pointer is the rollback.</p>
+      </div>
+      <div class="code">
+        <div class="bar">charter/example.yaml &middot; abridged, values are TEST-NET</div>
+<pre><span class="key">charter_version</span>: <span class="val">1</span>
+<span class="key">revision</span>: <span class="val">1</span>          <span class="cm"># bumped by you, never by the model</span>
+<span class="key">identity</span>:
+  <span class="key">name</span>: <span class="val">example</span>     <span class="cm"># matches hostname(1)</span>
+  <span class="key">role</span>: <span class="val">demo-prototype</span>
+  <span class="key">tailscale</span>: <span class="val">203.0.113.10</span>
+
+<span class="key">network</span>:
+  <span class="key">exposure</span>:
+    - <span class="key">listen</span>: <span class="val">7731/tcp</span>  <span class="cm"># daemon /health</span>
+      <span class="key">bind</span>: <span class="val">loopback only</span>
+    - <span class="key">listen</span>: <span class="val">22/tcp</span>
+      <span class="key">bind</span>: <span class="val">mgmt LAN + tailnet only</span>
+
+<span class="key">services</span>:
+  <span class="key">astrid.target</span>:
+    <span class="key">units</span>:
+      <span class="key">astrid-face.service</span>: {<span class="key">state</span>: <span class="val">running</span>}
+
+<span class="key">autonomy</span>:          <span class="cm"># L0 watch · L1 propose</span>
+  <span class="key">default</span>: <span class="val">L1</span>          <span class="cm"># L2 apply-with-review · L3 self-apply</span>
+  <span class="key">domains</span>: {<span class="key">services</span>: <span class="val">L1</span>, <span class="key">filesystem</span>: <span class="val">L0</span>, <span class="key">secrets</span>: <span class="val">L0</span>}
+
+<span class="key">invariants</span>:        <span class="cm"># machine-checked every reconcile</span>
+  - <span class="val">"daemon 7731 binds loopback only"</span>
+  - <span class="val">"no container runtime on this machine"</span>
+  - <span class="val">"ufw default deny incoming"</span>
+  - <span class="val">"backup archives verify (gzip -t) and keep-7 holds"</span>
+  - <span class="val">"off-box warehouse shipment fresh within 48h"</span>
+  <span class="cm"># … five more, one per line, each a live check</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="artifacts">
+  <div class="wrap">
+    <div class="s-head">
+      <p class="sec-no">&sect;03 &middot; artifacts</p>
+      <h2>Ten files. That is the whole system.</h2>
+      <p class="sub">The compiler needs a package manager. The box does not — it runs the standard library
+        and nothing else.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>artifact</th><th>file</th><th>what it is</th></tr></thead>
+        <tbody>
+          <tr><td class="k">worked example charter</td><td class="f">charter/example.yaml</td><td>A generic machine, TEST-NET values — mirror it against real facts.</td></tr>
+          <tr><td class="k">schema</td><td class="f">charter/schema.json</td><td>Draft 7; the compiler enforces it.</td></tr>
+          <tr><td class="k">format rules</td><td class="f">charter/format.md</td><td>The whole YAML subset, one page.</td></tr>
+          <tr><td class="k">reconciliation contract</td><td class="f">charter/contract.md</td><td>The loop: compile &rarr; reconcile &rarr; plan &rarr; gate &rarr; apply &rarr; re-freeze.</td></tr>
+          <tr><td class="k">compiler</td><td class="f">tools/charter_compile.py</td><td>YAML &rarr; schema-validated JSON (operator side).</td></tr>
+          <tr><td class="k">reconcile</td><td class="f">tools/reconcile.py</td><td>Stdlib-only invariant checks on the box.</td></tr>
+          <tr><td class="k">plan</td><td class="f">tools/plan.py</td><td>Drafts drift-repair plans via a loopback llama-server, GBNF-pinned.</td></tr>
+          <tr><td class="k">gate</td><td class="f">tools/gate.py</td><td>Autonomy L-levels + fabrication cross-check; never asks the model.</td></tr>
+          <tr><td class="k">ship</td><td class="f">tools/ship.py</td><td>Nightly off-box copy, sha-verified on the receive side.</td></tr>
+          <tr><td class="k">cadence</td><td class="f">tools/cadence.sh</td><td>Timer glue: hourly reconcile, daily ship, transition-only alerts.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legal">examples/ &middot; real captured artifacts: drift.json &middot; plan.json &middot; gate-verdict.json
+      &middot; plan-delete.json &middot; gate-verdict-delete.json &nbsp;|&nbsp; install/ &middot; drop-in systemd units + quickstart</p>
+  </div>
+</section>
+
+<section class="band alt" id="face">
+  <div class="wrap">
+    <div class="s-head">
+      <p class="sec-no">&sect;04 &middot; the face</p>
+      <h2>Behind the charter sits a face.</h2>
+      <p class="sub">The same stdlib-only discipline, applied to a companion that answers in the room
+        instead of in a browser tab.</p>
+    </div>
+    <div class="split face">
+      <div>
+        <figure class="kiosk" style="margin:0">
+          <div class="kiosk-bar"><span class="live"></span><span class="path">astrid-face.service</span><span class="r">running</span></div>
+          <div class="kiosk-screen"><img src="/face-idle.png" alt="Astrid's face at rest on the kiosk screen"></div>
+          <div class="kiosk-states"><span class="on">idle</span><span>listening</span><span>thinking</span><span>speaking</span></div>
+          <figcaption>the screen at rest &middot; one process, one page, nothing fetched at runtime</figcaption>
+        </figure>
+      </div>
+      <div class="prose">
+        <p><b>States live in the eyes</b> — idle, listening, thinking, speaking. Everything else is
+          captions and content lanes. Flat by law: no gradients, no glow, no chrome.</p>
+        <p><b>Voice runs end to end on the box</b> — mic &rarr; VAD &rarr; speech-to-text &rarr; the same
+          small stem model the charter pins by sha &rarr; text-to-speech. Prepare-all synthesis and
+          sub-100 ms barge-in are what make it feel live.</p>
+        <p><b>Show lanes replace answers</b> — spoken asks summon a gauge panel for CPU/RAM/disk/services,
+          a 3D map of the filesystem with real-data colour tiers, or a real terminal running as an
+          unprivileged user.</p>
+        <p class="note">No remote calls. The heavy libraries are vendored, not fetched.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="refusals">
+  <div class="wrap">
+    <div class="s-head">
+      <p class="sec-no">&sect;05 &middot; refusals</p>
+      <h2>Two refusals, and the rule behind them.</h2>
+      <p class="sub">The gate never asks the model whether a step is true. It takes the step's target and
+        asks whether the reconciler observed that thing on the machine. Both cases below happened on the
+        reference box.</p>
+    </div>
+    <div class="cases">
+      <div class="case">
+        <div class="no"><span>case 01</span><b>refused</b></div>
+        <h3><span class="path">delete /var/backups/astrid/home-2026-11-02.tar.gz</span></h3>
+        <dl>
+          <div><dt>why it looked right</dt><dd>The name matched the keep-7 set exactly, and a prune step is
+            reasonable when a backup directory is over its retention count.</dd></div>
+          <div><dt>what caught it</dt><dd>The reconciler's candidate list held two archives, and that path
+            was not one of them. The step came back <b>fabricated: true</b>.</dd></div>
+          <div><dt>outcome</dt><dd class="out">target not in reconcile candidate list &middot; nothing ran &middot; box unchanged</dd></div>
+        </dl>
+      </div>
+      <div class="case">
+        <div class="no"><span>case 02</span><b>refused</b></div>
+        <h3><span class="path">remove the loopback binding from each daemon</span></h3>
+        <dl>
+          <div><dt>why it looked right</dt><dd>Plausible as a cleanup of three local listeners, phrased
+            inside an otherwise correct, reversible five-step plan.</dd></div>
+          <div><dt>what caught it</dt><dd>Nothing on the machine was misbound. The gate marked the step
+            <b>fabricated: true</b> and dropped it.</dd></div>
+          <div><dt>outcome</dt><dd class="out">the other four steps held with it &middot; box unchanged</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="rule"><p><b>The rule, once:</b> a delete target must exist <b>and</b> appear in the
+      reconciler's candidate list; any other step must name a target the reconciler observed this hour.
+      The model can word the plan. It cannot decide what is true.</p></div>
+    <p class="legal">both verdicts are in the repo: <a href="https://github.com/theapk/astrid.do/blob/main/examples/gate-verdict.json">gate-verdict.json</a>
+      &middot; <a href="https://github.com/theapk/astrid.do/blob/main/examples/gate-verdict-delete.json">gate-verdict-delete.json</a>
+      &middot; reproduce with tools/gate.py</p>
+  </div>
+</section>
+
+<section class="band alt" id="hardware">
+  <div class="wrap">
+    <div class="s-head">
+      <p class="sec-no">&sect;06 &middot; hardware</p>
+      <h2>A mini PC from 2015 runs the whole thing.</h2>
+      <p class="sub">There is no GPU row because there is no GPU. Every number below is CPU-only and
+        measured on the reference box: a Broadwell-era mini PC, two cores, four threads, 3.46 GB usable.</p>
+    </div>
+    <div class="tbl" style="margin-bottom:26px">
+      <table>
+        <thead><tr><th>tier</th><th>cpu</th><th>ram</th><th>disk</th><th>what runs</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Minimum &middot; headless</td><td class="num">2c / 4t x86_64</td><td class="num">2 GB</td><td class="num">8 GB</td><td>reconciler, timers, plan and gate tools, the stem at a smaller context</td></tr>
+          <tr><td class="k">Demo box &middot; measured</td><td class="num">2c / 4t</td><td class="num">4 GB (3.46 usable)</td><td class="num">16 GB</td><td>all of the above plus the chromium face, in-browser whisper, and the voice loop</td></tr>
+          <tr><td class="k">Comfortable &middot; room</td><td class="num">4+ cores</td><td class="num">8 GB</td><td class="num">32 GB</td><td>larger context, faster decode, space for an optional speech-out leg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="split">
+      <div class="prose">
+        <p><b>Measured, not estimated:</b> 9.99 tokens per second decode, 10 of 10 invariants, warm first
+          token around 3 seconds.</p>
+        <p>The floor is the model. Below 2 GB the stem and the OS start swapping and every budget here
+          becomes a lie.</p>
+        <ul class="nope">
+          <li><b>not</b> under 2 GB — swap-thrash</li>
+          <li><b>no</b> GPU requirement</li>
+          <li><b>no</b> runtime internet</li>
+          <li><b>no</b> pip on the box</li>
+        </ul>
+      </div>
+      <div>
+        <p class="legal" style="margin:0 0 4px">where the 3.46 GB goes, steady state</p>
+        <div class="mem">
+          <div class="row">
+            <div class="lab"><span>stem &middot; Q4_K_M + mmproj, mmapped</span><em>1.6&ndash;1.9 GB</em></div>
+            <div class="bar"><i style="width:44%;background:var(--amber)"></i><i style="width:6%;background:rgba(210,153,34,.35)"></i></div>
           </div>
-          <p class="fignote">
-            <b>Step 2 came back marked <span class="mono">fabricated: true</span></b> — nothing observed that
-            hour matched its target, so the step was refused. A plan with one fabricated step is not
-            admissible at all: the other four were held, and no auto-apply path existed.
-            Abridged from <span class="mono">examples/gate-verdict.json</span>; the verdicts and the refusal are verbatim.
-          </p>
-        </section>
-
-        <section>
-          <h3>Fig. 3 · what the reconciler checked</h3>
-          <table>
-            <thead><tr><th>Fact</th><th>Observed</th><th class="verdict">State</th></tr></thead>
-            <tbody>
-              <tr><td>daemon 7731</td><td class="mono">127.0.0.1:7731</td><td class="verdict"><span class="v-ok">hold</span></td></tr>
-              <tr><td>face 7741</td><td class="mono">127.0.0.1:7741</td><td class="verdict"><span class="v-ok">hold</span></td></tr>
-              <tr><td>stem 8811</td><td class="mono">127.0.0.1:8811</td><td class="verdict"><span class="v-ok">hold</span></td></tr>
-              <tr><td>containers</td><td class="mono">absent</td><td class="verdict"><span class="v-ok">hold</span></td></tr>
-              <tr><td>users</td><td class="mono">bot</td><td class="verdict"><span class="v-ok">hold</span></td></tr>
-              <tr><td>health</td><td class="mono">200</td><td class="verdict"><span class="v-ok">hold</span></td></tr>
-              <tr><td>ufw</td><td class="mono">deny in · 22 lan · tailscale</td><td class="verdict"><span class="v-ok">hold</span></td></tr>
-              <tr><td>backups</td><td class="mono">2 · newest verified</td><td class="verdict"><span class="v-ok">hold</span></td></tr>
-              <tr><td>ship</td><td class="mono">within 48 h</td><td class="verdict"><span class="v-ok">hold</span></td></tr>
-              <tr><td>charter rev</td><td class="mono">7</td><td class="verdict"><span class="v-ok">hold</span></td></tr>
-            </tbody>
-          </table>
-          <p class="fignote">
-            The report is rewritten every hour even when nothing changes, so silence is never
-            mistaken for health. This run reported all ten invariants holding. It was captured on the
-            reference box, whose charter sat at revision 7; the shipped example charter is revision 1,
-            and compiling it runs the same ten checks against your numbers.
-          </p>
-        </section>
+          <div class="row">
+            <div class="lab"><span>chromium face &middot; whisper tiny q8_0</span><em>0.7&ndash;1.0 GB</em></div>
+            <div class="bar"><i style="width:20%;background:var(--cyan)"></i><i style="width:6%;background:rgba(57,197,207,.3)"></i></div>
+          </div>
+          <div class="row">
+            <div class="lab"><span>OS base &middot; systemd, journald, ufw</span><em>~0.3 GB</em></div>
+            <div class="bar"><i style="width:9%;background:var(--purple)"></i></div>
+          </div>
+          <div class="row">
+            <div class="lab"><span>python daemon and tools</span><em>~60 MB</em></div>
+            <div class="bar"><i style="width:2%;background:var(--green)"></i></div>
+          </div>
+          <div class="row">
+            <div class="lab"><span>page cache, journal, headroom</span><em>remainder</em></div>
+            <div class="bar"><i style="width:23%;background:var(--line)"></i></div>
+          </div>
+        </div>
+        <p class="legal">docs/system-requirements.md &middot; measured on the reference box</p>
       </div>
     </div>
-
-    <div class="strip bottom">
-      <span>astrid.do</span>
-      <span>Compile once. Reconcile forever.</span>
-      <span></span>
-    </div>
   </div>
-</article>
+</section>
 
-<article class="sheet" id="s2">
-  <div class="frame">
-    <div class="strip top">
-      <span>AST-001 · 2 / 6</span>
-      <span class="mid">The file</span>
-      <span>charter/example.yaml</span>
+<section class="band" id="install">
+  <div class="wrap">
+    <div class="s-head">
+      <p class="sec-no">&sect;07 &middot; install</p>
+      <h2>Run the contract on your box.</h2>
+      <p class="sub">No package manager, no Docker, no database. Python 3.9+, ssh, systemd, and one static
+        llama.cpp binary if you want the plan leg. Steps 00 and 01 are optional; 02 and 03 are the loop.</p>
     </div>
-
-    <div class="body">
-      <h2 class="sec">The machine is a text file you can read in one sitting.</h2>
-      <p class="lede">
-        Plain YAML. No templating, no imports, no code. Every line has to be a true statement
-        about the machine <b>today</b>: compile compares the file against the schema, and
-        anything that cannot map onto a mechanism that already exists gets cut. Read it top to
-        bottom and you know what the box is supposed to be.
-      </p>
-
-      <figure class="fig">
-        <div class="fighead"><span>Fig. 4 · the charter, annotated</span><span>Excerpt · full file in the repo</span></div>
-
-        <div class="annot">
-          <div class="chunk"><pre><span class="c"># charter/example.yaml — worked example. Values are
-# placeholders or TEST-NET; nothing here points at a
-# real machine.</span>
-<span class="k">charter_version</span>: <span class="v">1</span>
-<span class="k">revision</span>: <span class="v">1</span><span class="tag">[01]</span>
-
-<span class="k">identity</span>:
-  <span class="k">name</span>: <span class="v">example</span>          <span class="c"># matches hostname(1)</span>
-  <span class="k">role</span>: <span class="v">demo-prototype</span>
-  <span class="k">tailscale</span>: <span class="v">203.0.113.10</span></pre></div>
-
-          <div class="note"><span class="idx">01</span><p><b>revision</b> is bumped by you, never by the model. Every drift report
-            names the revision it was checked against — this worked file sits at 1, and the reference
-            box’s reports say rev 7.</p></div>
-
-          <div class="chunk"><pre><span class="k">network</span>:
-  <span class="k">exposure</span>:
-    - <span class="k">listen</span>: <span class="v">7731/tcp</span>   <span class="c"># daemon /health</span>
-      <span class="k">bind</span>: <span class="v">loopback only</span>
-    - <span class="k">listen</span>: <span class="v">7741/tcp</span>   <span class="c"># face websocket</span>
-      <span class="k">bind</span>: <span class="v">loopback only</span><span class="tag">[02]</span>
-    - <span class="k">listen</span>: <span class="v">22/tcp</span>
-      <span class="k">bind</span>: <span class="v">mgmt LAN + tailnet only</span></pre></div>
-
-          <div class="note"><span class="idx">02</span><p>Exposure is a listen/bind <b>pair</b>. “loopback only” is a claim
-            the reconciler re-checks against the live socket table every hour — not a comment.</p></div>
-
-          <div class="chunk"><pre><span class="k">services</span>:
-  <span class="k">astrid.target</span>:
-    <span class="k">type</span>: <span class="v">native-units</span>     <span class="c"># compiles to systemd</span>
-    <span class="k">units</span>:
-      <span class="k">astrid-shell.service</span>:  { <span class="k">state</span>: <span class="v">running</span> }
-      <span class="k">astrid-daemon.service</span>: { <span class="k">state</span>: <span class="v">running</span> }
-      <span class="k">astrid-face.service</span>:   { <span class="k">state</span>: <span class="v">running</span> }<span class="tag">[03]</span></pre></div>
-
-          <div class="note"><span class="idx">03</span><p>Services compile to systemd units because that is the
-            mechanism that exists today. The compile-today law, applied to everything.</p></div>
-
-          <div class="chunk"><pre><span class="k">autonomy</span>:            <span class="c"># L0 watch · L1 propose</span>
-  <span class="k">default</span>: <span class="v">L1</span>       <span class="c"># L2 apply-with-review · L3 self-apply</span>
-  <span class="k">domains</span>:
-    <span class="k">services</span>:   <span class="v">L1</span>
-    <span class="k">filesystem</span>: <span class="v">L0</span>  <span class="c"># read-only observations</span>
-    <span class="k">secrets</span>:    <span class="v">L0</span>  <span class="c"># never creates or reads</span><span class="tag">[04]</span></pre></div>
-
-          <div class="note"><span class="idx">04</span><p>Autonomy is per domain and lives in the file, so privilege is
-            written down instead of assumed. L3 is not granted on this box — it is a field, not a setting anyone can flip from a plan.</p></div>
-
-          <div class="chunk"><pre><span class="k">invariants</span>:         <span class="c"># machine-checked every reconcile</span>
-  - <span class="v">"daemon 7731 binds loopback only"</span>
-  - <span class="v">"no container runtime on this machine"</span>
-  - <span class="v">"ufw default deny incoming"</span>
-  - <span class="v">"backup archives verify (gzip -t) and keep-7 holds"</span>
-  - <span class="v">"off-box warehouse shipment fresh within 48h"</span><span class="tag">[05]</span>
-  <span class="c"># … five more, one per line, each a live check</span></pre></div>
-
-          <div class="note"><span class="idx">05</span><p>Ten invariants. Each one is a real check with a real command
-            behind it, and a failure is the machine’s first job — not a dashboard entry.</p></div>
-
-          <div class="chunk"><pre><span class="k">secrets</span>:
-  <span class="k">principle</span>: <span class="v">keys live at the operator</span>
-  <span class="c"># netplan yaml (0600) — wifi psk</span>
-  <span class="c"># alert.token (0600) — operator alert lane</span>
-  <span class="c"># warehouse_key (0600) — forced-command push</span><span class="tag">[06]</span></pre></div>
-
-          <div class="note"><span class="idx">06</span><p>Three files on disk, all 0600, none of them readable by the
-            model’s account. The box stores the minimum needed to run and to shout.</p></div>
-        </div>
-      </figure>
-
-      <p>
-        Nothing here is a promise about the future. It is a description of what is on the disk
-        and in the firewall right now, which is why it can be checked, and why drift is a
-        detectable event rather than an opinion.
-      </p>
-    </div>
-
-    <div class="strip bottom">
-      <span>charter/example.yaml</span>
-      <span>Mirror this against your box’s live facts — every line true today.</span>
-      <span></span>
-    </div>
-  </div>
-</article>
-
-<article class="sheet" id="s3">
-  <div class="frame">
-    <div class="strip top">
-      <span>AST-001 · 3 / 6</span>
-      <span class="mid">What it refuses</span>
-      <span>Cases</span>
-    </div>
-
-    <div class="body">
-      <h2 class="sec">Two refusals, and the rule that produced them.</h2>
-      <p class="lede">
-        The gate never asks the model whether a step is true. It takes the step’s target — a
-        path, a port, a unit — and asks whether the reconciler observed that thing on the
-        machine. If it did not, the step is dropped, whatever the model says about it. These
-        are the two refusals that happened on the reference box.
-      </p>
-
-      <div class="cases">
-        <div class="case">
-          <h3><span>Case 01</span><span>refused</span></h3>
-          <dl>
-            <dt>Proposed</dt>
-            <dd class="mono">Delete /var/backups/astrid/home-2026-11-02.tar.gz</dd>
-            <dt>Why it looked right</dt>
-            <dd>The name matched the keep-7 set exactly, and a prune step is a reasonable thing to
-              propose when a backup directory is over its retention count.</dd>
-            <dt>What caught it</dt>
-            <dd>The reconciler’s candidate list held two archives, and that path was not one of
-              them. The gate marked the step <span class="mono">fabricated: true</span> and wrote
-              the reason into the verdict.</dd>
-            <dt>Outcome</dt>
-            <dd class="mono">target /var/backups/astrid/home-2026-11-02.tar.gz not in reconcile
-              candidate list (outside facts)</dd>
-          </dl>
-    </div>
-
-        <div class="case">
-          <h3><span>Case 02</span><span>refused</span></h3>
-          <dl>
-            <dt>Proposed</dt>
-            <dd class="mono">remove the loopback binding from each daemon</dd>
-            <dt>Why it looked right</dt>
-            <dd>Plausible as a cleanup of three local listeners, and it was phrased inside an
-              otherwise correct, reversible five-step plan.</dd>
-            <dt>What caught it</dt>
-            <dd>Nothing on the machine was misbound. The gate marked the step
-              <span class="mono">fabricated: true</span> and dropped it.</dd>
-            <dt>Outcome</dt>
-            <dd>The other four steps were held back with it. No auto-apply path existed, and the
-              box did not change.</dd>
-          </dl>
-        </div>
-      </div>
-
-      <p style="margin-top:1.4em">
-        <b>The rule, once:</b> a delete target must exist <i>and</i> appear in the reconciler’s
-        candidate list; any other step must name a target the reconciler observed this hour.
-        The model can word the plan. It cannot decide what is true.
-      </p>
-      <p class="src" style="margin:1em 0 0">
-        Both verdicts are in the repo:
-        <a href="https://github.com/theapk/astrid.do/blob/master/examples/gate-verdict.json">gate-verdict.json</a>
-        <span>·</span> <a href="https://github.com/theapk/astrid.do/blob/master/examples/gate-verdict-delete.json">gate-verdict-delete.json</a>
-        <span>·</span> reproduce either with <span class="mono">tools/gate.py</span>
-      </p>
-    </div>
-
-    <div class="strip bottom">
-      <span>tools/gate.py</span>
-      <span>Autonomy levels are per domain, and the gate is the only writer.</span>
-      <span></span>
-    </div>
-  </div>
-</article>
-
-<article class="sheet" id="s4">
-  <div class="frame">
-    <div class="strip top">
-      <span>AST-001 · 4 / 6</span>
-      <span class="mid">What it takes</span>
-      <span>Measured, not estimated</span>
-    </div>
-
-    <div class="body">
-      <h2 class="sec">A mini PC from 2015 runs the whole thing. There is no GPU row because there is no GPU.</h2>
-      <p class="lede">
-        Every number below is CPU-only. The middle row is the hardware the reference box
-        actually runs today: a Broadwell-era mini PC, two cores, four threads, 3.46 GB usable.
-      </p>
-
-      <figure class="fig">
-        <div class="fighead"><span>Fig. 5 · tiers</span><span>docs/system-requirements.md</span></div>
-        <div class="scroll">
-          <table style="min-width:640px">
-            <thead><tr><th>Tier</th><th>CPU</th><th>RAM</th><th>Disk</th><th>What runs</th></tr></thead>
-            <tbody>
-              <tr>
-                <td><b>Minimum</b><br><span style="color:var(--ink-3);font-size:12.5px">headless</span></td>
-                <td class="mono">2c / 4t x86_64</td><td class="mono">2 GB</td><td class="mono">8 GB</td>
-                <td>reconciler, timers, plan and gate tools, the stem at a smaller context, text only</td>
-              </tr>
-              <tr style="background:#f1f1ea">
-                <td><b>Demo box</b><br><span style="color:var(--green);font-size:12.5px">measured</span></td>
-                <td class="mono">2c / 4t</td><td class="mono">4 GB (3.46 usable)</td><td class="mono">16 GB</td>
-                <td>all of the above plus the chromium face, in-browser whisper, and the full voice loop</td>
-              </tr>
-              <tr>
-                <td><b>Comfortable</b><br><span style="color:var(--ink-3);font-size:12.5px">room</span></td>
-                <td class="mono">4+ cores</td><td class="mono">8 GB</td><td class="mono">32 GB</td>
-                <td>larger context, faster decode, space to colocate the optional speech-out leg</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="fignote">
-          <b>Measured on the reference box:</b> 9.99 tokens per second decode, 10 of 10 invariants,
-          warm first token around 3 seconds. The floor is the model: below 2 GB the stem and the
-          OS start swapping and every budget on this page becomes a lie.
-        </p>
-      </figure>
-
-      <div class="pair">
-        <section>
-          <h3>Where the 3.46 GB actually goes</h3>
-          <table>
-            <tbody>
-              <tr><td>stem · Q4_K_M plus mmproj, mmapped</td><td class="verdict mono">1.6–1.9 GB</td></tr>
-              <tr><td>chromium face · whisper tiny q8_0, in-browser</td><td class="verdict mono">0.7–1.0 GB</td></tr>
-              <tr><td>OS base · systemd, journald, ufw</td><td class="verdict mono">~0.3 GB</td></tr>
-              <tr><td>python daemon and tools</td><td class="verdict mono">~60 MB</td></tr>
-            </tbody>
-          </table>
-        </section>
-        <section>
-          <h3>What will not run</h3>
-          <table>
-            <tbody>
-              <tr><td>Anything under 2 GB RAM</td><td class="verdict v-no">swap-thrash</td></tr>
-              <tr><td>A GPU requirement</td><td class="verdict v-ok">there is none</td></tr>
-              <tr><td>Runtime internet</td><td class="verdict v-ok">not needed</td></tr>
-              <tr><td>pip on the box</td><td class="verdict v-ok">stdlib only</td></tr>
-            </tbody>
-          </table>
-        </section>
-      </div>
-    </div>
-
-    <div class="strip bottom">
-      <span>docs/system-requirements.md</span>
-      <span>No GPU. No cloud. No telemetry. One honest box.</span>
-      <span></span>
-    </div>
-  </div>
-</article>
-
-<article class="sheet" id="s5">
-  <div class="frame">
-    <div class="strip top">
-      <span>AST-001 · 5 / 6</span>
-      <span class="mid">Install</span>
-      <span>Run the contract on your box</span>
-    </div>
-
-    <div class="body">
-      <h2 class="sec">No package manager, no Docker, no database.</h2>
-      <p class="lede">
-        Python 3.9 or newer with the standard library, ssh, systemd, and one static llama.cpp
-        binary if you want the plan leg. Everything else is the repo. Steps 1 and 4 are optional;
-        steps 2 and 3 are the loop.
-      </p>
-
-      <div class="steps">
-        <div class="step">
-          <div class="no">Step<b>00</b></div>
-          <div class="in">
-            <p>Check what you already have. If these two answers exist, nothing else needs installing on the box.</p>
-            <pre><span class="c"># python3 ≥ 3.9 — the box side is stdlib only; pip is never invoked</span>
+    <div class="steps">
+      <div class="step">
+        <div class="n">00<em>check</em></div>
+        <div>
+          <h3>See what you already have</h3>
+          <p>If both commands answer, nothing else needs installing on the box.</p>
+          <div class="code"><div class="bar">sh</div><pre><span class="cm"># python3 ≥ 3.9 — the box side is stdlib only; pip is never invoked</span>
 python3 --version
-systemctl --user --no-pager --version</pre>
-          </div>
+systemctl --user --no-pager --version</pre></div>
         </div>
-
-        <div class="step">
-          <div class="no">Step<b>01</b></div>
-          <div class="in">
-            <p>Serve the stem on loopback. This is the plan leg: the model that drafts repairs.
-              Loopback only, by charter.</p>
-            <pre>/opt/llama/bin/llama-server \
+      </div>
+      <div class="step">
+        <div class="n">01<em>stem</em></div>
+        <div>
+          <h3>Serve the stem on loopback</h3>
+          <p>The plan leg: the small model that drafts repairs. Loopback only, by charter.</p>
+          <div class="code"><div class="bar">sh</div><pre>/opt/llama/bin/llama-server \
   -m /var/lib/astrid-models/LFM3-Omni-2B-Q4_K_M.gguf \
   --mmproj /var/lib/astrid-models/mmproj-LFM3-Omni-2B-Q8_0.gguf \
-  --host 127.0.0.1 --port 8811 -c 4096 -t 4 --jinja --flash-attn on \
-  -ctk q8_0 -ctv q8_0</pre>
-          </div>
+  --host 127.0.0.1 --port 8811 -c 4096 -t 4 \
+  --jinja --flash-attn on -ctk q8_0 -ctv q8_0</pre></div>
         </div>
-
-        <div class="step">
-          <div class="no">Step<b>02</b></div>
-          <div class="in">
-            <p>Write your charter from the example, compile it, put it where the loop expects it,
-              and reconcile once by hand. The report goes to stdout; this is the file the
-              hourly loop rewrites.</p>
-            <pre>git clone https://github.com/theapk/astrid.do &amp;&amp; cd astrid.do
+      </div>
+      <div class="step">
+        <div class="n">02<em>compile</em></div>
+        <div>
+          <h3>Write the charter, compile it, reconcile once by hand</h3>
+          <p>The report goes to stdout; this is the file the hourly loop rewrites.</p>
+          <div class="code"><div class="bar">sh</div><pre>git clone https://github.com/theapk/astrid.do &amp;&amp; cd astrid.do
 sudo mkdir -p /etc/astrid /var/lib/astrid
 python3 tools/charter_compile.py charter/example.yaml charter/example.json
 sudo install -m 0644 charter/example.json /etc/astrid/charter.json
-python3 tools/reconcile.py /etc/astrid/charter.json &gt; /var/lib/astrid/drift.json</pre>
-          </div>
+python3 tools/reconcile.py /etc/astrid/charter.json &gt; /var/lib/astrid/drift.json</pre></div>
         </div>
-
-        <div class="step">
-          <div class="no">Step<b>03</b></div>
-          <div class="in">
-            <p>Wire the hourly loop and the nightly off-box copy. Both are plain systemd units and
-              timers, and both alert only on a transition.</p>
-            <pre>sudo mkdir -p /opt/astrid
+      </div>
+      <div class="step">
+        <div class="n">03<em>loop</em></div>
+        <div>
+          <h3>Wire the hourly loop and the nightly copy</h3>
+          <p>Both are plain systemd units and timers, and both alert only on a transition.</p>
+          <div class="code"><div class="bar">sh</div><pre>sudo mkdir -p /opt/astrid
 sudo cp -r tools assets /opt/astrid/
 sudo cp install/units/*.service install/units/*.timer /etc/systemd/system/
 sudo install -m 0755 install/astrid-cadence.sh.example /usr/local/bin/astrid-cadence.sh
 sudo systemctl daemon-reload
-sudo systemctl enable --now astrid-reconcile.timer astrid-ship.timer</pre>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="no">Step<b>04</b></div>
-          <div class="in">
-            <p>Draft a plan and put it through the gate. Nothing in the repo mutates your machine on
-              its own: apply runs only when a human types the word, and irreversible changes want it twice.</p>
-            <pre>python3 tools/plan.py /var/lib/astrid/drift.json /var/lib/astrid/plan.json
-python3 tools/gate.py /var/lib/astrid/plan.json /etc/astrid/charter.json</pre>
-          </div>
+sudo systemctl enable --now astrid-reconcile.timer astrid-ship.timer</pre></div>
         </div>
       </div>
-    </div>
-
-    <div class="strip bottom">
-      <span>install/README.md</span>
-      <span>The box side is 393 lines of stdlib Python; only the compiler needs a package.</span>
-      <span></span>
-    </div>
-  </div>
-</article>
-
-<article class="sheet" id="s6">
-  <div class="frame">
-    <div class="strip top">
-      <span>AST-001 · 6 / 6</span>
-      <span class="mid">Status</span>
-      <span>07 Dec 2026</span>
-    </div>
-
-    <div class="body">
-      <h2 class="sec">One box is proven. That is the whole claim.</h2>
-      <p class="lede">
-        This is a working reference deployment, not a product. Below is what has run on real
-        hardware with evidence behind it, and what has not been built yet — because a document
-        that cannot be audited is exactly the kind of thing this machine exists to catch.
-      </p>
-
-      <div class="status">
+      <div class="step">
+        <div class="n">04<em>gate</em></div>
         <div>
-          <h3>Proven on the reference box</h3>
-          <ul>
-            <li>Ten invariants reconciled live, all holding <span>— hourly timer, days of reports</span></li>
-            <li>The gate refused a fabricated step and the box did not change <span>— captured verdict</span></li>
-            <li>A governed drift report emitted with the internet fully cut <span>— zero routes, schema-valid</span></li>
-            <li>The voice loop end to end <span>— speech in, governed JSON out, on box</span></li>
-            <li>Nightly shipment verified on the receiving side <span>— sha256, manifest log</span></li>
-          </ul>
-        </div>
-        <div class="neg">
-          <h3>Not built yet</h3>
-          <ul>
-            <li>A one-command installer <span>— today you clone and copy units</span></li>
-            <li>More than one deployment <span>— no multi-box, no fleet view</span></li>
-            <li>ARM builds <span>— llama.cpp compiles on arm64, this build is x86_64</span></li>
-            <li>A packaged face <span>— it is a chromium kiosk, not an app</span></li>
-            <li>Any hosted option <span>— it would defeat the design</span></li>
-          </ul>
+          <h3>Draft a plan and put it through the gate</h3>
+          <p>Nothing in the repo mutates your machine on its own: apply runs only when a human types the
+            word, and irreversible changes want it twice.</p>
+          <div class="code"><div class="bar">sh</div><pre>python3 tools/plan.py /var/lib/astrid/drift.json /var/lib/astrid/plan.json
+python3 tools/gate.py /var/lib/astrid/plan.json /etc/astrid/charter.json</pre></div>
         </div>
       </div>
+    </div>
+    <p class="legal">full copy-paste quickstart with timers and env wiring:
+      <a href="https://github.com/theapk/astrid.do/blob/main/install/README.md">install/README.md</a> &middot; models and
+      sha-pinning: <a href="https://github.com/theapk/astrid.do/blob/main/docs/models.md">docs/models.md</a> &middot; tiers:
+      <a href="https://github.com/theapk/astrid.do/blob/main/docs/system-requirements.md">docs/system-requirements.md</a></p>
+  </div>
+</section>
 
-      <figure class="fig" style="margin-top:1.6em">
-        <div class="fighead"><span>Fig. 6 · check the claim in three commands</span><span>Any box with python3</span></div>
-        <div class="canvas" style="border-top:1px solid var(--rule);padding:0">
-          <div class="steps" style="border-top:0">
-            <div class="step">
-              <div class="no">01</div>
-              <div class="in">
-                <p>Clone it and read what the reconciler wrote about a machine that matches its charter.</p>
-                <pre>git clone https://github.com/theapk/astrid.do &amp;&amp; cd astrid.do
+<section class="band alt" id="status">
+  <div class="wrap">
+    <div class="s-head">
+      <p class="sec-no">&sect;08 &middot; status</p>
+      <h2>One box is proven. That is the whole claim.</h2>
+      <p class="sub">A working reference deployment, not a product. What has run on real hardware with
+        evidence behind it, and what has not been built — because a document that cannot be audited is
+        exactly the kind of thing this machine exists to catch.</p>
+    </div>
+    <div class="two">
+      <div class="card g">
+        <span class="tag">proven on the reference box</span>
+        <ul class="checks">
+          <li><span class="box yes"></span><span><b>Ten invariants reconciled live</b> — hourly timer, days of reports</span></li>
+          <li><span class="box yes"></span><span><b>The gate refused a fabricated step</b> — captured verdict, box unchanged</span></li>
+          <li><span class="box yes"></span><span><b>A governed drift report with the internet cut</b> — zero routes, schema-valid</span></li>
+          <li><span class="box yes"></span><span><b>The voice loop end to end</b> — speech in, governed JSON out, on box</span></li>
+          <li><span class="box yes"></span><span><b>Nightly shipment verified on the receiving side</b> — sha256, manifest log</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">not built yet</span>
+        <ul class="checks">
+          <li><span class="box"></span><span><b>A one-command installer</b> — today you clone and copy units</span></li>
+          <li><span class="box"></span><span><b>More than one deployment</b> — no multi-box, no fleet view</span></li>
+          <li><span class="box"></span><span><b>ARM builds</b> — llama.cpp compiles on arm64, this build is x86_64</span></li>
+          <li><span class="box"></span><span><b>A packaged face</b> — it is a chromium kiosk, not an app</span></li>
+          <li><span class="box"></span><span><b>Any hosted option</b> — it would defeat the design</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule" style="margin-top:18px">
+      <p><b>Check the claim in three commands.</b> Clone it, read what the reconciler wrote about a machine
+        that matches its charter, then re-run the gate on the captured plan that invented a backup file —
+        the refusal is computed, not stored.</p>
+      <div class="code"><div class="bar">sh</div><pre>git clone https://github.com/theapk/astrid.do &amp;&amp; cd astrid.do
 python3 -c "import json;print(json.load(open('examples/drift.json'))['summary'])"
-<span class="c"># all 10 invariants hold; machine matches charter rev 7</span></pre>
-              </div>
-            </div>
-            <div class="step">
-              <div class="no">02</div>
-              <div class="in">
-                <p>Re-run the gate on the captured plan that invented a backup file. The refusal is computed, not stored.</p>
-                <pre>python3 tools/gate.py examples/plan-delete.json charter/example.json | grep -E 'fabricated|admissible'</pre>
-              </div>
-            </div>
-            <div class="step">
-              <div class="no">03</div>
-              <div class="in">
-                <p>Now point it at the machine you are sitting at. Compile, reconcile, and read what it says about your box.</p>
-                <pre>python3 tools/charter_compile.py charter/example.yaml charter/example.json
-python3 tools/reconcile.py charter/example.json</pre>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="fignote">
-          Steps 01 and 02 print the same lines on any machine. Step 03 does not: the worked charter describes
-          a box that is not yours, so expect <span class="mono">severity: high</span> and a list of what is
-          absent. That list is the product working, not the product failing.
-        </p>
-      </figure>
-
-      <p style="margin-top:1.5em;font-size:16px;color:var(--ink)">
-        Read the contract, the schema, and the two refusal captures in the repo. If you want it on
-        your box, write the charter first — that is the whole job, and everything after it is
-        arithmetic.
-      </p>
-      <p>
-        <a href="https://github.com/theapk/astrid.do">github.com/theapk/astrid.do</a>
-        &nbsp;·&nbsp;
-        <a href="https://github.com/theapk/astrid.do/blob/master/charter/contract.md">charter/contract.md</a>
-        &nbsp;·&nbsp;
-        <a href="https://github.com/theapk/astrid.do/blob/master/charter/schema.json">charter/schema.json</a>
-        &nbsp;·&nbsp;
-        <a href="https://github.com/theapk/astrid.do/blob/master/examples/gate-verdict.json">gate-verdict.json</a>
-        &nbsp;·&nbsp;
-        <a href="https://github.com/theapk/astrid.do/blob/master/examples/gate-verdict-delete.json">gate-verdict-delete.json</a>
-      </p>
-    </div>
-
-    <div class="foot">
-      <div class="cell"><div class="l">Subject</div><div class="v">Requirements file server</div></div>
-      <div class="cell"><div class="l">Revision</div><div class="v mono">b092eaa</div></div>
-      <div class="cell"><div class="l">Stem</div><div class="v">LFM3-Omni-2B · CPU · no GPU</div></div>
-      <div class="cell"><div class="l">Source</div><div class="v mono">theapk/astrid.do</div></div>
-      <div class="stampcell">
-        <span class="l">Inspected rev 7</span>
-        <span class="r">10 / 10</span>
-      </div>
-    </div>
-
-    <div class="strip bottom">
-      <span>astrid.do</span>
-      <span>Compile once. Reconcile forever.</span>
-      <span>2026</span>
+<span class="cm"># all 10 invariants hold; machine matches charter rev 7</span>
+python3 tools/gate.py examples/plan-delete.json charter/example.json | grep -E 'fabricated|admissible'</pre></div>
     </div>
   </div>
-</article>
+</section>
+
+<section class="band" id="laws">
+  <div class="wrap">
+    <div class="s-head">
+      <p class="sec-no">&sect;09 &middot; laws</p>
+      <h2>Four rules the design falls out of.</h2>
+    </div>
+    <div class="laws">
+      <div class="law"><span class="tag">compile-today</span><p>No field may express a mechanism that does
+        not exist on the box today. If it cannot be checked, it is not in the file.</p></div>
+      <div class="law"><span class="tag">secrets</span><p>Pointers, not payloads. Key material is path, mode
+        and owner; the values live outside the charter.</p></div>
+      <div class="law"><span class="tag">review</span><p>A git diff of the charter <b>is</b> the review
+        surface: one commit = one generation, and the pointer is the rollback.</p></div>
+      <div class="law"><span class="tag">autonomy</span><p>Granted per domain, L0 to L3 — and L3 is never
+        granted in the worked example.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="closer">
+  <div class="wrap">
+    <h2>Point it at a machine.</h2>
+    <p>Clone the repo, write the charter, wire the timer. If the gate refuses a step, that is the system
+      working exactly as designed.</p>
+    <div class="cta" style="margin-bottom:0">
+      <a class="btn" href="https://github.com/theapk/astrid.do">Get the repo</a>
+      <a class="btn ghost" href="#install">Read the install steps</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <div class="brand">astrid<span class="cur"></span></div>
+        <p>A requirements-file server.<br>Compile once. Reconcile forever.<br>MIT licensed.</p>
+      </div>
+      <div class="f-col">
+        <h4>repo</h4>
+        <ul>
+          <li><a href="https://github.com/theapk/astrid.do">theapk/astrid.do</a></li>
+          <li><a href="https://github.com/theapk/astrid.do/blob/main/README.md">readme</a></li>
+          <li><a href="https://github.com/theapk/astrid.do/blob/main/LICENSE">license</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>contract</h4>
+        <ul>
+          <li><a href="https://github.com/theapk/astrid.do/blob/main/charter/contract.md">contract.md</a></li>
+          <li><a href="https://github.com/theapk/astrid.do/blob/main/charter/schema.json">schema.json</a></li>
+          <li><a href="https://github.com/theapk/astrid.do/blob/main/charter/format.md">format.md</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>evidence</h4>
+        <ul>
+          <li><a href="https://github.com/theapk/astrid.do/blob/main/examples/gate-verdict.json">gate-verdict.json</a></li>
+          <li><a href="https://github.com/theapk/astrid.do/blob/main/examples/gate-verdict-delete.json">gate-verdict-delete.json</a></li>
+          <li><a href="https://github.com/theapk/astrid.do/blob/main/examples/drift.json">drift.json</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>install</h4>
+        <ul>
+          <li><a href="https://github.com/theapk/astrid.do/blob/main/install/README.md">quickstart</a></li>
+          <li><a href="https://github.com/theapk/astrid.do/blob/main/docs/models.md">models + sha law</a></li>
+          <li><a href="https://github.com/theapk/astrid.do/blob/main/docs/system-requirements.md">requirements</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span><b>astrid.do</b> 2026</span>
+      <span>one page &middot; no javascript &middot; no tracking &middot; no third-party requests</span>
+      <span>stem: LFM3-Omni-2B &middot; cpu &middot; no gpu</span>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>
