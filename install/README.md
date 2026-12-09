@@ -46,6 +46,14 @@ the drift report to stdout — redirect it wherever you keep state; this is
 the file the hourly loop rewrites. One charter path everywhere:
 `/etc/astrid/charter.json`.
 
+Exit codes are the contract: `0` every invariant holds, `1` drift reported,
+`2` bad usage or a missing file. The shipped `charter/example.yaml`
+describes a generic TEST-NET machine, so on a fresh box the first run is
+*expected* to come back `severity: high` / `invariant_broken: true` / `1`,
+naming whatever isn't there yet (ports not listening, container runtime
+present). That report is the tool working, not a broken install — point
+the charter at your real machine and the same command goes quiet.
+
 ## 3 · wire the hourly loop
 
 ```
