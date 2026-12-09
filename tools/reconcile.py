@@ -124,8 +124,27 @@ def run(charter_path):
     }
     return report
 
+USAGE = """usage: reconcile.py [CHARTER]
+
+  CHARTER  compiled charter JSON  (default charter/example.json)
+
+Audits the live box against the charter and prints a drift report to stdout.
+Exit 0 when every invariant holds, 1 when drift is reported, 2 on bad usage.
+"""
+
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else "charter/example.json"
+    argv = sys.argv[1:]
+    if any(a in ("-h", "--help") for a in argv):
+        print(USAGE, end="")
+        sys.exit(0)
+    if len(argv) > 1:
+        print(f"reconcile.py: too many arguments ({len(argv)}, expected at most 1)\n{USAGE}",
+              end="", file=sys.stderr)
+        sys.exit(2)
+    path = argv[0] if argv else "charter/example.json"
+    if not os.path.exists(path):
+        print(f"reconcile.py: no such file: {path}", file=sys.stderr)
+        sys.exit(2)
     rep = run(path)
     print(json.dumps(rep, indent=2))
     sys.exit(0 if not rep["invariant_broken"] else 1)

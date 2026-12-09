@@ -76,7 +76,28 @@ def gate(plan: dict, charter: dict) -> dict:
         "all steps inside granted autonomy; still logged before apply")
     return verdict
 
+USAGE = """usage: gate.py [PLAN] [CHARTER]
+
+  PLAN     repair plan JSON       (default /tmp/plan.json)
+  CHARTER  compiled charter JSON  (default charter/example.json)
+
+Reads the two files, prints the gate verdict to stdout. No network, no writes.
+Exit code is 0 either way: a refusal is a verdict, not an error.
+"""
+
 if __name__ == "__main__":
-    plan_p = sys.argv[1] if len(sys.argv) > 1 else "/tmp/plan.json"
-    charter_p = sys.argv[2] if len(sys.argv) > 2 else "charter/example.json"
+    argv = sys.argv[1:]
+    if any(a in ("-h", "--help") for a in argv):
+        print(USAGE, end="")
+        sys.exit(0)
+    if len(argv) > 2:
+        print(f"gate.py: too many arguments ({len(argv)}, expected at most 2)\n{USAGE}",
+              end="", file=sys.stderr)
+        sys.exit(2)
+    plan_p = argv[0] if argv else "/tmp/plan.json"
+    charter_p = argv[1] if len(argv) > 1 else "charter/example.json"
+    for p in (plan_p, charter_p):
+        if not os.path.exists(p):
+            print(f"gate.py: no such file: {p}", file=sys.stderr)
+            sys.exit(2)
     print(json.dumps(gate(json.load(open(plan_p)), json.load(open(charter_p))), indent=2))

@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+# local working dirs: QC renders and launch-card builds stay off the public repo
+qc/
+launch/

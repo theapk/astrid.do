@@ -22,8 +22,28 @@ def compile_charter(yaml_path: str) -> dict:
             FAILS.append(f"grammar: tag token {bad!r} present")
     return charter
 
+USAGE = """usage: charter_compile.py [CHARTER.yaml] [OUT.json]
+
+  CHARTER.yaml  operator-side YAML charter  (default charter/example.yaml)
+  OUT.json      compiled output             (default: beside the source)
+
+Workstation side only (needs pyyaml + jsonschema, never run on the box).
+Prints COMPILED on success; exit 1 with a COMPILE-FAILED list otherwise.
+"""
+
 if __name__ == "__main__":
-    src = sys.argv[1] if len(sys.argv) > 1 else str(REPO / "charter" / "example.yaml")
+    argv = sys.argv[1:]
+    if any(a in ("-h", "--help") for a in argv):
+        print(USAGE, end="")
+        sys.exit(0)
+    if len(argv) > 2:
+        print(f"charter_compile.py: too many arguments ({len(argv)}, expected at most 2)\n{USAGE}",
+              end="", file=sys.stderr)
+        sys.exit(2)
+    src = argv[0] if argv else str(REPO / "charter" / "example.yaml")
+    if not pathlib.Path(src).exists():
+        print(f"charter_compile.py: no such file: {src}", file=sys.stderr)
+        sys.exit(2)
     charter = compile_charter(src)
     if FAILS:
         print("COMPILE-FAILED")

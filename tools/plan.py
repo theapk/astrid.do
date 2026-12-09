@@ -118,9 +118,29 @@ def plan(drift_facts_path: str) -> dict:
     return report
 
 
+USAGE = """usage: plan.py [DRIFT] [PLAN]
+
+  DRIFT  drift report JSON  (default /tmp/drift.json)
+  PLAN   output plan JSON   (default /tmp/plan.json)
+
+Posts the drift facts + decode-time grammar to the on-box stem (loopback 8811)
+and writes the drafted repair plan. Needs a running stem; nothing else.
+"""
+
 if __name__ == "__main__":
-    src = sys.argv[1] if len(sys.argv) > 1 else "/tmp/drift.json"
-    dest = sys.argv[2] if len(sys.argv) > 2 else "/tmp/plan.json"
+    argv = sys.argv[1:]
+    if any(a in ("-h", "--help") for a in argv):
+        print(USAGE, end="")
+        sys.exit(0)
+    if len(argv) > 2:
+        print(f"plan.py: too many arguments ({len(argv)}, expected at most 2)\n{USAGE}",
+              end="", file=sys.stderr)
+        sys.exit(2)
+    src = argv[0] if argv else "/tmp/drift.json"
+    dest = argv[1] if len(argv) > 1 else "/tmp/plan.json"
+    if not os.path.exists(src):
+        print(f"plan.py: no such file: {src}", file=sys.stderr)
+        sys.exit(2)
     rep = plan(src)
     out = json.dumps(rep, indent=2)
     print(out)

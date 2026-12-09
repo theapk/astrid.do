@@ -2,7 +2,7 @@
 # Astrid warehouse ship — push /var/backups/astrid archives to the warehouse host
 # over a forced-command ssh key (stdin pipes only; no shell on the other end).
 # Writes ship-state.json as the machine-checkable freshness proof.
-import hashlib, json, os, subprocess, glob, time
+import hashlib, json, os, subprocess, glob, sys, time
 
 KEY = "/etc/astrid/warehouse_key"
 import os as _os
@@ -46,7 +46,23 @@ def ship() -> dict:
                "results": results, "state_epoch": now}
     return summary
 
+USAGE = """usage: ship.py
+
+No arguments: reads its wiring from the environment (ASTRID_* vars, see
+install/README.md), copies the backup set off-box, sha-verifies the receive
+side and prints a JSON summary. Exit 0 only when everything shipped and
+verified; 1 when any file failed.
+"""
+
 if __name__ == "__main__":
+    argv = sys.argv[1:]
+    if any(a in ("-h", "--help") for a in argv):
+        print(USAGE, end="")
+        sys.exit(0)
+    if argv:
+        print(f"ship.py: takes no arguments (got {len(argv)})\n{USAGE}",
+              end="", file=sys.stderr)
+        sys.exit(2)
     s = ship()
     print(json.dumps(s, indent=2))
     raise SystemExit(0 if s["failed"] == 0 and s["shipped"] > 0 else 1)
