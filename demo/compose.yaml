@@ -1,0 +1,45 @@
+services:
+  demo:
+    build: .
+    image: astrid-demo:latest
+    container_name: astrid-demo
+    restart: unless-stopped
+    read_only: true
+    user: "65534:65534"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 128m
+    pids_limit: 64
+    tmpfs:
+      - /tmp:size=8m
+    volumes:
+      - ./data:/data:rw
+    environment:
+      - PORT=8080
+      - BASE=/demo
+      - STATE=/data/state.json
+      - QUEUE=/data/queue
+      - DEMO_ADMIN_TOKEN=${DEMO_ADMIN_TOKEN}
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.astrid-demo.rule=Host(`astrid.do`) && PathPrefix(`/demo`)
+      - traefik.http.routers.astrid-demo.priority=200
+      - traefik.http.routers.astrid-demo.entrypoints=https
+      - traefik.http.routers.astrid-demo.tls=true
+      - traefik.http.routers.astrid-demo.tls.certresolver=letsencrypt
+      - traefik.http.services.astrid-demo.loadbalancer.server.port=8080
+      - traefik.http.routers.astrid-demo-http.rule=Host(`astrid.do`) && PathPrefix(`/demo`)
+      - traefik.http.routers.astrid-demo-http.priority=200
+      - traefik.http.routers.astrid-demo-http.entrypoints=http
+      - traefik.http.routers.astrid-demo-http.middlewares=astrid-demo-redirect
+      - traefik.http.middlewares.astrid-demo-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.astrid-demo-redirect.redirectscheme.permanent=true
+    networks:
+      - coolify
+
+networks:
+  coolify:
+    external: true
